@@ -7,6 +7,9 @@ export default {
     if (url.pathname === '/api/reclamo' || url.pathname === '/api/reclamo/') {
       return request.method === 'POST' ? onRequestPost({ request, env, ctx }) : onRequest();
     }
+    // enlaces de la versión anterior
+    if (url.pathname === '/libro-de-reclamaciones.html') return Response.redirect(url.origin + '/libro-reclamaciones.html', 301);
+    if (url.pathname === '/terminos.html') return Response.redirect(url.origin + '/#faq', 302);
     return env.ASSETS.fetch(request);
   }
 };

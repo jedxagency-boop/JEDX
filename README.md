@@ -2,8 +2,8 @@
 
 Web estática de JEDX (branding y diseño web), publicada en Cloudflare Pages desde este repositorio.
 
-- `index.html` — página principal (inicio, servicios, proyectos, nosotros, contacto)
-- `terminos.html`, `libro-de-reclamaciones.html` — páginas legales
+- `index.html` — página principal (diseño nuevo: hero, servicios, planes, proyectos, proceso, testimonios, FAQ, contacto)
+- `libro-reclamaciones.html` — Libro de Reclamaciones (guarda en D1 vía `/api/reclamo`)
 - `assets/` — imágenes, videos, fuentes y scripts
 - `functions/api/reclamo.js` — función de Cloudflare Pages del Libro de Reclamaciones
 - `schema.sql` — tabla de la base D1 `jedx-reclamos`

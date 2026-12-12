@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libro de Reclamaciones · JEDX</title>
+<meta name="description" content="Libro de Reclamaciones virtual de JEDX, agencia de diseño web y branding en Lima, Perú.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Al formalizar el negocio, agregar razón social, RUC y domicilio fiscal (los exige la norma).
+  Cada hoja se guarda en la base de datos D1 «jedx-reclamos» (POST /api/reclamo) y además se puede enviar por WhatsApp o imprimir.
+*/
+:root{--crema:#F2F2EF;--choco:#0D0E11;--nar:#0E7490;--mos:#8FA2FF;--pino:#0A5468;--t:'Fraunces',Georgia,serif;--x:'Work Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--crema);color:var(--choco);font:400 15px/1.55 var(--x)}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 5vw;background:var(--choco);color:var(--crema)}
+.top a.back{font:600 12px var(--x);letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--crema);border-radius:999px;padding:9px 16px}
+.logo{font:900 30px/1 var(--t);font-variation-settings:'SOFT' 100,'WONK' 1;color:var(--crema);-webkit-text-stroke:1.2px var(--choco);text-shadow:2px 2px 0 var(--nar),4px 4px 0 var(--mos),6px 6px 0 var(--pino);text-decoration:none;display:inline-block;transform:rotate(-4deg)}
+.stripes{height:10px;background:linear-gradient(90deg,var(--nar) 0 25%,var(--mos) 0 50%,var(--pino) 0 75%,var(--choco) 0)}
+main{max-width:880px;margin:0 auto;padding:56px 5vw 80px}
+.kick{font:600 11px var(--x);letter-spacing:3px;text-transform:uppercase;color:var(--nar)}
+h1{font:900 clamp(36px,5.4vw,64px)/1 var(--t);font-variation-settings:'SOFT' 100,'WONK' 1;margin:10px 0 14px}
+.lead{max-width:640px}
+.prov{margin:28px 0 8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;background:#fff8ec;border:2px solid var(--choco);border-radius:16px;padding:18px 20px;box-shadow:5px 5px 0 var(--mos)}
+.prov div span{display:block;font:600 10.5px var(--x);letter-spacing:2px;text-transform:uppercase;opacity:.65}
+.prov div b{font-weight:600}
+.pend{color:var(--nar)}
+fieldset{border:0;margin:34px 0 0;padding:0}
+legend{display:flex;align-items:center;gap:12px;font:800 22px var(--t);font-variation-settings:'SOFT' 100;padding:0;margin-bottom:14px}
+legend i{font:600 11px var(--x);font-style:normal;letter-spacing:2px;background:var(--choco);color:var(--crema);border-radius:999px;padding:5px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.full{grid-column:1/-1}
+label{display:block;font:600 12px var(--x);letter-spacing:.5px}
+label small{font-weight:400;opacity:.7}
+input,select,textarea{display:block;width:100%;margin-top:6px;font:400 15px var(--x);color:var(--choco);background:#fff8ec;border:1.5px solid rgba(13,14,17,.45);border-radius:10px;padding:11px 12px}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--mos);outline-offset:1px;border-color:var(--choco)}
+textarea{min-height:120px;resize:vertical}
+.tipo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tipo label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid rgba(13,14,17,.45);border-radius:14px;padding:14px;background:#fff8ec;cursor:pointer;font-weight:400;letter-spacing:0}
+.tipo label b{display:block;font:700 15px var(--x)}
+.tipo input{width:auto;margin:3px 0 0;accent-color:var(--nar)}
+.tipo label:has(input:checked){border-color:var(--choco);box-shadow:4px 4px 0 var(--nar)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;letter-spacing:0;margin-top:14px}
+.chk input{width:auto;margin-top:4px;accent-color:var(--nar)}
+#menor{display:none}
+#menor.on{display:grid}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 15px var(--x);background:var(--nar);color:var(--choco);border:2px solid var(--choco);border-radius:999px;padding:14px 24px;box-shadow:4px 4px 0 var(--mos);cursor:pointer;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--mos)}
+.btn.sec{background:transparent;box-shadow:none}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.legal{margin-top:36px;padding-top:18px;border-top:2px dashed rgba(13,14,17,.3);font-size:13px;opacity:.85}
+.legal p{margin:0 0 8px}
+.err{color:#b3261e;font:600 13px var(--x);margin-top:14px;min-height:1em}
+/* hoja generada */
+#hoja{display:none}
+#hoja.on{display:block}
+.sheet{background:#fff;border:2px solid var(--choco);border-radius:16px;padding:26px;margin-top:20px}
+.sheet h2{font:800 24px var(--t);margin:0 0 4px}
+.sheet table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.sheet th,.sheet td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid rgba(13,14,17,.18)}
+.sheet th{width:38%;font:600 12px var(--x);letter-spacing:.5px}
+.ok{background:var(--pino);color:var(--crema);border-radius:14px;padding:16px 18px}
+footer{background:var(--choco);color:var(--crema);padding:22px 5vw;font-size:12px;letter-spacing:1px;opacity:.95}
+@media (max-width:640px){.grid,.tipo{grid-template-columns:1fr}}
+@media print{.top,.stripes,form,.actions,footer,.noprint{display:none!important}body{background:#fff}main{padding:0}.sheet{border:1px solid #000}}
+</style>
+<style id="jedx-logo">.logo{display:inline-flex !important;align-items:center;gap:10px;font:inherit !important;color:inherit !important;-webkit-text-stroke:0 !important;text-shadow:none !important;transform:none !important;text-decoration:none}.logo .lg-ic{width:40px;height:40px;flex:none}.logo .lg-wm{display:block;width:72px;height:24px;background:var(--fg,#F2F2EF);-webkit-mask:url(assets/img/jedx-wordmark-claro.png) left center/contain no-repeat;mask:url(assets/img/jedx-wordmark-claro.png) left center/contain no-repeat}@media(max-width:700px){.logo .lg-ic{width:32px;height:32px}.logo .lg-wm{width:58px;height:19px}}</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="index.html" aria-label="JEDX, volver al inicio"><svg class="lg-ic" viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="lgJ" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0E7490"/><stop offset="1" stop-color="#9B3DFF"/></linearGradient></defs><g fill="none" stroke="url(#lgJ)" stroke-width="16" stroke-linecap="round"><path d="M128 32 V118 A44 44 0 0 1 40 118"/><path d="M128 62 H154 L170 46"/><path d="M128 98 H168"/><path d="M62 160 L52 176"/><path d="M24 98 A78 78 0 0 1 72 26" stroke-width="10"/><path d="M178 112 A78 78 0 0 1 150 160" stroke-width="10"/></g><g fill="var(--bg,#0D0E11)" stroke="url(#lgJ)" stroke-width="7"><circle cx="174" cy="42" r="9"/><circle cx="172" cy="98" r="9"/><circle cx="50" cy="180" r="9"/></g></svg><span class="lg-wm" role="img" aria-label="JEDX"></span></a><a class="back" href="index.html">← Volver a la web</a></header>
+<div class="stripes"></div>
+
+<main>
+  <div class="kick">Atención al cliente</div>
+  <h1>Libro de Reclamaciones</h1>
+  <p class="lead">Conforme al Código de Protección y Defensa del Consumidor (Ley N.° 29571), ponemos a tu disposición este Libro de Reclamaciones virtual. Completa el formulario y te responderemos en un plazo máximo de 15 días hábiles.</p>
+
+  <div class="prov" aria-label="Datos del proveedor">
+    <div><span>Proveedor</span><b>JEDX · Agencia creativa</b></div>
+    <div><span>Correo</span><b>jedx.agency@gmail.com</b></div>
+    <div><span>Ubicación</span><b>Lima, Perú · atención 100 % en línea</b></div>
+  </div>
+
+  <form id="lr" novalidate>
+    <fieldset>
+      <legend><i>1</i> Tus datos</legend>
+      <div class="grid">
+        <label class="full">Nombre completo *<input name="nombre" required autocomplete="name"></label>
+        <label>Tipo de documento *<select name="tdoc" required><option>DNI</option><option>Carné de extranjería</option><option>Pasaporte</option><option>RUC</option></select></label>
+        <label>Número de documento *<input name="ndoc" required inputmode="numeric"></label>
+        <label class="full">Domicilio *<input name="domicilio" required autocomplete="street-address"></label>
+        <label>Teléfono *<input name="telefono" required type="tel" autocomplete="tel"></label>
+        <label>Correo electrónico *<input name="correo" required type="email" autocomplete="email"></label>
+      </div>
+      <label class="chk"><input type="checkbox" id="esMenor"> Soy menor de edad</label>
+      <div class="grid" id="menor" style="margin-top:14px">
+        <label class="full">Nombre del padre, madre o apoderado *<input name="apoderado"></label>
+        <label>Documento del apoderado *<input name="docApoderado"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><i>2</i> Servicio contratado</legend>
+      <div class="grid">
+        <label>Servicio *<select name="servicio" required><option value="">Elige uno</option><option>Página web</option><option>Landing page</option><option>Branding</option><option>Logotipo</option><option>Mantenimiento / hosting</option><option>Otro</option></select></label>
+        <label>Monto reclamado <small>(S/, opcional)</small><input name="monto" inputmode="decimal" placeholder="0.00"></label>
+        <label class="full">Descripción del servicio *<input name="descServicio" required placeholder="Ej.: web para mi florería contratada en noviembre"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend><i>3</i> Detalle</legend>
+      <div class="tipo" role="radiogroup" aria-label="Tipo">
+        <label><input type="radio" name="tipo" value="Reclamo" required><span><b>Reclamo</b>Disconformidad con el servicio que contrataste.</span></label>
+        <label><input type="radio" name="tipo" value="Queja"><span><b>Queja</b>Malestar con la atención, no relacionado con el servicio en sí.</span></label>
+      </div>
+      <div class="grid" style="margin-top:14px">
+        <label class="full">Cuéntanos qué pasó *<textarea name="detalle" required></textarea></label>
+        <label class="full">¿Qué solicitas? *<textarea name="pedido" required style="min-height:90px"></textarea></label>
+      </div>
+      <label class="chk"><input type="checkbox" name="acepto" required> Declaro que los datos son verdaderos y acepto que JEDX los use solo para atender este reclamo, conforme a la Ley N.° 29733 de Protección de Datos Personales.</label>
+    </fieldset>
+
+    <div class="err" id="err" role="alert"></div>
+    <div class="actions"><button class="btn" type="submit">Registrar mi reclamo →</button></div>
+  </form>
+
+  <section id="hoja" aria-live="polite">
+    <div class="ok noprint"><b>¡Listo! Tu hoja fue generada.</b> Envíanosla por WhatsApp para registrarla y guarda tu copia (imprímela o guárdala en PDF).</div>
+    <div class="actions noprint"><a class="btn" id="enviar" target="_blank" rel="noopener">Enviar por WhatsApp →</a><button class="btn sec" type="button" onclick="print()">Imprimir / guardar PDF</button></div>
+    <div class="sheet" id="sheet"></div>
+  </section>
+
+  <div class="legal">
+    <p><b>Reclamo:</b> disconformidad relacionada con los productos o servicios. <b>Queja:</b> disconformidad no relacionada con los productos o servicios, o malestar respecto a la atención al público.</p>
+    <p>La formulación del reclamo no impide acudir a otras vías de solución de controversias ni es requisito previo para interponer una denuncia ante el INDECOPI.</p>
+    <p>El proveedor deberá dar respuesta al reclamo o queja en un plazo no mayor a quince (15) días hábiles.</p>
+  </div>
+</main>
+
+<footer>© 2026 JEDX · Agencia creativa 100% en línea · Lima, Perú</footer>
+
+<script>
+const f=document.getElementById('lr'),err=document.getElementById('err');
+document.getElementById('esMenor').onchange=e=>{const on=e.target.checked;document.getElementById('menor').classList.toggle('on',on);f.apoderado.required=on;f.docApoderado.required=on;};
+const esc=v=>String(v||'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+f.onsubmit=async e=>{
+  e.preventDefault();
+  if(!f.checkValidity()){const bad=f.querySelector('input:invalid,select:invalid,textarea:invalid');const lb=bad.type==='radio'?'elige Reclamo o Queja':bad.name==='acepto'?'acepta la declaración':(bad.closest('label')?.firstChild.textContent||'').replace('*','').trim();err.textContent='Revisa este campo: '+lb;bad.focus();return;}
+  err.textContent='';
+  const d=Object.fromEntries(new FormData(f)),now=new Date();
+  const num=`LR-${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}${String(now.getDate()).padStart(2,'0')}-${String(now.getHours()).padStart(2,'0')}${String(now.getMinutes()).padStart(2,'0')}${String(now.getSeconds()).padStart(2,'0')}`;
+  const fecha=now.toLocaleString('es-PE',{dateStyle:'long',timeStyle:'short'});
+  let numSrv=null;try{const btn=f.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Registrando…';
+   const ctl=new AbortController();setTimeout(()=>ctl.abort(),8000);
+   const r=await fetch('/api/reclamo',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({nombre:d.nombre,tipo_doc:d.tdoc,num_doc:d.ndoc,domicilio:d.domicilio,telefono:d.telefono,correo:d.correo,menor:document.getElementById('esMenor').checked,apod_nombre:d.apoderado,apod_doc:d.docApoderado,servicio:d.servicio,monto:d.monto,desc_servicio:d.descServicio,tipo:d.tipo,detalle:d.detalle,pedido:d.pedido,respuesta:'Correo electrónico',veridico:true,datos:true})});
+   const j=await r.json();if(r.ok&&j.numero)numSrv=j.numero;}catch(_){}
+  const rows=[['N.° de hoja',numSrv||num],['Fecha',fecha],['Tipo',d.tipo],['Nombre',d.nombre],['Documento',`${d.tdoc} ${d.ndoc}`],['Domicilio',d.domicilio],['Teléfono',d.telefono],['Correo',d.correo]];
+  if(document.getElementById('esMenor').checked)rows.push(['Apoderado',`${d.apoderado} (${d.docApoderado})`]);
+  rows.push(['Servicio',d.servicio],['Descripción',d.descServicio],['Monto reclamado',d.monto?`S/ ${d.monto}`:'—'],['Detalle',d.detalle],['Pedido',d.pedido]);
+  document.getElementById('sheet').innerHTML=`<h2>Hoja de reclamación ${esc(numSrv||num)}</h2><div>JEDX · Lima, Perú · jedx.agency@gmail.com</div><table>${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td></tr>`).join('')}</table>`;
+  const txt=`LIBRO DE RECLAMACIONES · JEDX\n${rows.map(r=>`${r[0]}: ${r[1]||'—'}`).join('\n')}`;
+  document.getElementById('enviar').href='https://wa.me/51919013919?text='+encodeURIComponent(txt);
+  f.style.display='none';const h=document.getElementById('hoja');h.classList.add('on');h.scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body>
+</html>
