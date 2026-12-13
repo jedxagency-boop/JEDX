@@ -496,6 +496,35 @@ nav .menu a,nav .pill{transition:color .3s,border-color .3s}
 .pv.m .pv-frame>video,.pv.m .pv-frame>.pv-if{top:0;height:100%}
 .pv-note{text-align:center;font-size:12px;opacity:.6;padding:0 4vw 14px}
 @media (max-width:760px){.pv-bar{flex-wrap:wrap;padding:12px 5vw}.pv-t b{font-size:20px}.pv-dev{order:3;width:100%;justify-content:center}.pv-open{display:none}.pv-body{padding:14px 5vw}}
+
+/* PROYECTOS · vitrina grande: navegador + celular con el recorrido de cada web */
+.pj-stage{background:#0D0E11}
+.pj-bg div{filter:blur(40px) saturate(1.1) brightness(.4)}
+.sc{position:absolute;left:33vw;right:5vw;top:15vh;bottom:15vh;z-index:5}
+.sc-pc{position:absolute;inset:0 7% 0 0;display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:#000;border:1px solid rgba(242,242,239,.16);box-shadow:0 50px 100px -30px rgba(0,0,0,.85),0 0 0 1px rgba(0,0,0,.5)}
+.sc-bar{flex:none;height:38px;display:flex;align-items:center;gap:7px;padding:0 14px;background:#1B1D22;border-bottom:1px solid rgba(242,242,239,.08)}
+.sc-bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.sc-bar i:nth-child(2){background:#febc2e}.sc-bar i:nth-child(3){background:#28c840}
+.sc-url{margin-left:14px;flex:1;max-width:520px;height:24px;border-radius:7px;background:#0D0E11;color:rgba(242,242,239,.6);font:500 12px/24px var(--texto);padding:0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-view{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.sc-view img,.sc-view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center}
+.sc-view video{opacity:0;transition:opacity .5s}.sc-view video.on{opacity:1}
+.sc-ph{position:absolute;right:0;bottom:-5vh;height:66%;aspect-ratio:390/844;border-radius:34px;border:8px solid #0D0E11;outline:1px solid rgba(242,242,239,.22);background:#000;overflow:hidden;box-shadow:-20px 30px 60px -10px rgba(0,0,0,.8);transition:opacity .4s}
+.sc-ph.off{opacity:0;pointer-events:none}
+.sc-ph::before{content:"";position:absolute;left:50%;top:8px;width:30%;height:14px;margin-left:-15%;border-radius:8px;background:#0D0E11;z-index:2}
+.sc-phv,.sc-phv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.pj-text{top:20vh;width:min(360px,25vw)}
+.pj-text h3{font-size:clamp(40px,4vw,64px)}
+.pj-quote{position:static;width:auto;text-align:left;margin-top:18px;padding-left:14px;border-left:2px solid var(--mostaza)}
+.pj-quote q{font-size:clamp(16px,1.3vw,20px)}
+.pj-count{left:4vw;right:auto;bottom:11vh}
+@media (max-width:760px){
+ .sc{left:5vw;right:5vw;top:17vh;bottom:auto;height:36vh}
+ .sc-pc{inset:0 14% 0 0;border-radius:12px}.sc-bar{height:26px}.sc-bar i{width:8px;height:8px}.sc-url{font-size:10px;height:18px;line-height:18px}
+ .sc-ph{height:82%;bottom:-6vh;border-width:5px;border-radius:20px}
+ .pj-text{left:6vw;right:6vw;width:auto;top:auto;bottom:14vh}
+ .pj-text .pj-quote{display:none}
+ .pj-count{left:auto;right:6vw;bottom:5vh}
+}
 </style>
 <style id="jedx-logo">.logo{display:inline-flex !important;align-items:center;gap:10px;font:inherit !important;color:inherit !important;-webkit-text-stroke:0 !important;text-shadow:none !important;transform:none !important;text-decoration:none}.logo .lg-ic{width:40px;height:40px;flex:none}.logo .lg-wm{display:block;width:72px;height:24px;background:var(--fg,#F2F2EF);-webkit-mask:url(assets/img/jedx-wordmark-claro.png) left center/contain no-repeat;mask:url(assets/img/jedx-wordmark-claro.png) left center/contain no-repeat}@media(max-width:700px){.logo .lg-ic{width:32px;height:32px}.logo .lg-wm{width:58px;height:19px}}</style>
 </head>
@@ -605,13 +634,12 @@ nav .menu a,nav .pill{transition:color .3s,border-color .3s}
   <div class="pj-stage">
     <div class="pj-bg" id="pjBg"></div><div class="pj-shade"></div><div class="pj-grain"></div>
     <div class="pj-kick">04 · Proyectos</div>
-    <div class="crt" id="pjCrt">
-      <div class="case"><div class="bezel"><div class="screen" id="pjScreen"><img id="pjImg" alt="Captura de la web del proyecto"><video id="pjVid" muted loop playsinline preload="none" aria-hidden="true"></video><div class="scan"></div><div class="roll"></div><div class="glass"></div></div></div>
-        <div class="panel"><div class="badge">Jedx</div><div class="knob"></div><div class="knob k2"></div><div class="slots"><i></i><i></i><i></i><i></i></div><div class="stripes"></div></div><span class="led"></span></div>
-      <div class="foot"></div>
+    <div class="sc" id="pjShow">
+      <div class="sc-pc"><div class="sc-bar"><i></i><i></i><i></i><span class="sc-url" id="pjUrl"></span></div>
+        <div class="sc-view" id="pjScreen"><img id="pjImg" alt="Captura de la web del proyecto"><video id="pjVid" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
+      <div class="sc-ph" id="pjPh"><div class="sc-phv"><video id="pjVidM" muted loop playsinline preload="none" aria-hidden="true"></video></div></div>
     </div>
-    <div class="pj-text" id="pjText"><div class="cat" id="pjCat"></div><h3 id="pjName"></h3><p id="pjDesc"></p><div class="pj-btns"><button class="btn sec" id="pjView" type="button">Ver la web completa ↗</button><a class="btn" id="pjGo" target="_blank" rel="noopener">Quiero algo así →</a></div></div>
-    <div class="pj-quote" id="pjQuote"><q id="pjQ"></q><span id="pjF"></span></div>
+    <div class="pj-text" id="pjText"><div class="cat" id="pjCat"></div><h3 id="pjName"></h3><p id="pjDesc"></p><div class="pj-quote" id="pjQuote"><q id="pjQ"></q><span id="pjF"></span></div><div class="pj-btns"><button class="btn sec" id="pjView" type="button">Ver la web completa ↗</button><a class="btn" id="pjGo" target="_blank" rel="noopener">Quiero algo así →</a></div></div>
     <div class="pj-count"><button id="pjPrev" aria-label="Proyecto anterior">←</button><span id="pjN">01 / 05</span><button id="pjNext" aria-label="Proyecto siguiente">→</button></div>
     <div class="pj-tape" aria-hidden="true"><div id="pjTape"><span></span><span></span><span></span><span></span></div></div>
   </div>
@@ -924,7 +952,9 @@ PJ.forEach((v,k)=>{pjBg.insertAdjacentHTML('beforeend',`<div class="${k?'':'on'}
   const im=new Image();im.src='assets/proyectos/'+v.img;});
 let pjCur=-1;
 const pjVid=document.getElementById('pjVid');
-function pjSetVid(v){if(v.vid){pjVid.src='assets/video/'+v.vid+'-completo.mp4';pjVid.classList.add('on');const pr=pjVid.play();if(pr)pr.catch(()=>{});}else{pjVid.pause();pjVid.removeAttribute('src');pjVid.load();pjVid.classList.remove('on');}}
+const pjVidM=document.getElementById('pjVidM'),pjPh=document.getElementById('pjPh');
+function pjSetVid(v){if(v.vid){pjVidM.src='assets/video/'+v.vid+'-celular.mp4';pjPh.classList.remove('off');const q=pjVidM.play();if(q)q.catch(()=>{});}else{pjVidM.pause();pjVidM.removeAttribute('src');pjVidM.load();pjPh.classList.add('off');}
+if(v.vid){pjVid.src='assets/video/'+v.vid+'-completo.mp4';pjVid.classList.add('on');const pr=pjVid.play();if(pr)pr.catch(()=>{});}else{pjVid.pause();pjVid.removeAttribute('src');pjVid.load();pjVid.classList.remove('on');}}
 function pjText(v,k){
   document.getElementById('pjCat').textContent='0'+(k+1)+' · '+v.c;
   document.getElementById('pjName').textContent=v.n;
@@ -932,6 +962,7 @@ function pjText(v,k){
   document.getElementById('pjQ').textContent=v.q;
   document.getElementById('pjF').textContent=v.f;
   document.getElementById('pjGo').href='https://wa.me/51919013919?text='+encodeURIComponent('Hola JEDX, vi el proyecto '+v.n+' y quiero algo así.');
+  document.getElementById('pjUrl').textContent=v.live?('jedx.linksjedx.workers.dev/'+v.live.replace(/\/$/,'')):(v.n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'')+' · proyecto JEDX');
   document.getElementById('pjN').textContent='0'+(k+1)+' / 0'+PJ.length;
   const vb=document.getElementById('pjView');vb.style.display=(v.vid||v.live)?'':'none';
 }
@@ -939,19 +970,16 @@ function showPj(k){
   if(k===pjCur) return; const first=pjCur<0, v=PJ[k];
   [...pjBg.children].forEach((e,j)=>e.classList.toggle('on',j===k));
   if(first){pjImg.src='assets/proyectos/'+v.img;pjSetVid(v);pjText(v,k);pjCur=k;return;}
-  pjCur=k;
-  // el televisor se apaga (línea), cambia la imagen y se vuelve a prender
+  const dir=k>pjCur?1:-1;pjCur=k;
+  // la vitrina se desliza: sale la web anterior y entra la nueva
   gsap.timeline()
-   .to(pjScreen,{scaleY:.01,scaleX:.9,filter:'brightness(3)',duration:.22,ease:'power2.in'})
-   .to(pjScreen,{scaleX:0,duration:.12,ease:'power2.in',onComplete:()=>{pjImg.src='assets/proyectos/'+PJ[pjCur].img;pjSetVid(PJ[pjCur]);}})
-   .to(pjScreen,{scaleX:1,duration:.14,ease:'power2.out'})
-   .to(pjScreen,{scaleY:1,filter:'brightness(1)',duration:.4,ease:'power3.out'});
+   .to('#pjShow',{opacity:0,x:-40*dir,duration:.28,ease:'power2.in',onComplete:()=>{pjImg.src='assets/proyectos/'+PJ[pjCur].img;pjSetVid(PJ[pjCur]);}})
+   .fromTo('#pjShow',{x:60*dir},{opacity:1,x:0,duration:.6,ease:'power3.out'});
+  gsap.fromTo('#pjPh',{y:40},{y:0,duration:.8,delay:.3,ease:'power3.out'});
   gsap.timeline().to('#pjText > *',{y:-16,opacity:0,stagger:.04,duration:.25,ease:'power2.in',onComplete:()=>pjText(PJ[pjCur],pjCur)})
-   .to('#pjText > *',{y:0,opacity:1,stagger:.05,duration:.45,ease:'power3.out'})
-  gsap.fromTo('#pjQuote',{opacity:0,x:16},{opacity:1,x:0,duration:.6,delay:.35});
-  gsap.fromTo('#pjCrt',{rotate:k%2?-1.2:1.2},{rotate:0,duration:.8,ease:'elastic.out(1,.5)'});
+   .to('#pjText > *',{y:0,opacity:1,stagger:.05,duration:.45,ease:'power3.out'});
 }
-gsap.set('#pjCrt',{xPercent:-50,yPercent:-50});
+
 showPj(0);
 const pjST=ScrollTrigger.create({trigger:'#proyectos',start:'top top',end:'bottom bottom',onUpdate:s=>showPj(Math.min(PJ.length-1,Math.floor(s.progress*PJ.length)))});
 const pjTo=k=>{k=(k+PJ.length)%PJ.length;scrollTo({top:pjST.start+(pjST.end-pjST.start)*(k+.5)/PJ.length,behavior:'smooth'});};
