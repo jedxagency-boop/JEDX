@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 190" width="520" height="190">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;family=Cormorant+Garamond:ital,wght@1,500&amp;family=Outfit:wght@400&amp;display=swap');
+    .cn{font-family:'Ma Shan Zheng',serif;font-size:46px;fill:#f6f1e7}
+    .w{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:60px;fill:var(--ink,#141414)}
+    .s{font-family:'Outfit',sans-serif;font-size:12.5px;letter-spacing:4.6px;fill:var(--ink,#141414)}
+  </style>
+  <!-- Sello: se lee de derecha a izquierda, columna por columna: 最后 · 牛仔 -->
+  <g transform="rotate(-4 80 112)">
+    <rect x="22" y="54" width="116" height="116" rx="8" fill="#c8261e"/>
+    <rect x="29" y="61" width="102" height="102" rx="4" fill="none" stroke="#f6f1e7" stroke-width="1.6" opacity=".7"/>
+    <text class="cn" x="104" y="102" text-anchor="middle">最</text>
+    <text class="cn" x="104" y="152" text-anchor="middle">后</text>
+    <text class="cn" x="56" y="102" text-anchor="middle">牛</text>
+    <text class="cn" x="56" y="152" text-anchor="middle">仔</text>
+  </g>
+  <!-- Sombrero de vaquero sobre el sello -->
+  <g transform="translate(14 8) rotate(-10 60 30) scale(.95)" fill="var(--ink,#141414)">
+    <path d="M34 42 C32 26 36 10 47 10 C53 10 56 17 60 17 C64 17 67 10 73 10 C84 10 88 26 86 42 Z"/>
+    <path d="M4 36 C14 46 40 50 60 50 C80 50 106 46 116 36 C112 50 90 58 60 58 C30 58 8 50 4 36 Z"/>
+  </g>
+  <text class="w" x="168" y="100">El Último</text>
+  <text class="w" x="168" y="154">Vaquero</text>
+  <text class="s" x="170" y="180">CHIFA · COCINA CHINA</text>
+</svg>

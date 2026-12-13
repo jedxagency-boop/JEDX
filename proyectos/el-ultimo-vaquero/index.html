@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Último Vaquero · Chifa</title>
+<meta name="description" content="Chifa El Último Vaquero. Chaufa, aeropuerto, tallarín taypa y más. Pide por WhatsApp y recoge en el local. Todos los días de 12 m. a 11 p. m.">
+<link rel="icon" href="assets/logo/logo-sello.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Outfit:wght@300;400;500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+:root{
+  --rojo:#c8261e;
+  --r:16px;
+  --borde:clamp(20px,3.2vw,56px);      /* margen de la barra: pegada a las esquinas */
+  --pad:clamp(20px,5vw,72px);
+  --max:1280px;
+  --fh:'Cormorant Garamond',Georgia,serif;
+  --fb:'Outfit',system-ui,sans-serif;
+  --fc:'Ma Shan Zheng','Cormorant Garamond',serif;
+  --papel:#f6f1e7;
+}
+[data-theme="oscuro"]{
+  --bg:#131211; --bg2:#1a1816; --card:#201d1b; --line:#2f2b27;
+  --ink:#f6f1e7; --muted:#a39a8e; --acento:#e0453b;
+}
+[data-theme="claro"]{
+  --bg:#f6f1e7; --bg2:#eee6d9; --card:#fffdf8; --line:#e0d7c8;
+  --ink:#141414; --muted:#6f675d; --acento:#c8261e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--fb);line-height:1.55;-webkit-font-smoothing:antialiased;transition:background .5s,color .5s;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* ---------- botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;font:500 16px var(--fb);padding:16px 28px;border-radius:999px;background:var(--rojo);color:#fff;border:1px solid var(--rojo);cursor:pointer;transition:transform .2s,background .2s,box-shadow .2s,border-color .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -10px var(--rojo)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn svg{width:19px;height:19px;flex:none}
+.btn.btn-borde{background:transparent;border-color:rgba(246,241,231,.45);color:var(--papel)}
+.btn.btn-borde:hover{border-color:var(--papel);box-shadow:none}
+
+/* ---------- barra (logo a la izquierda, acciones a la derecha, pegados a las esquinas) ---------- */
+.nav{position:fixed;inset:0 0 auto 0;z-index:50;color:var(--papel);transition:background .4s,border-color .4s,color .4s;border-bottom:1px solid transparent}
+.nav .fila{display:flex;align-items:center;justify-content:space-between;height:104px;padding:0 var(--borde);transition:height .4s}
+.nav.solida{background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);border-color:var(--line);color:var(--ink)}
+.nav.solida .fila{height:84px}
+.marca{display:flex;align-items:center;gap:14px}
+.marca svg{width:62px;height:70px;transition:width .4s,height .4s}
+.nav.solida .marca svg{width:52px;height:58px}
+.marca b{font:italic 600 30px/1 var(--fh);letter-spacing:.005em;display:block}
+.marca small{display:block;font:400 11px var(--fb);letter-spacing:.34em;text-transform:uppercase;opacity:.7;margin-top:6px}
+.derecha{display:flex;align-items:center;gap:36px}
+.links{display:flex;gap:34px;font-size:15px}
+.links a{position:relative;opacity:.8;transition:opacity .2s}
+.links a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--acento);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.links a:hover{opacity:1}
+.links a:hover::after{transform:scaleX(1)}
+.acciones{display:flex;align-items:center;gap:12px}
+.tema{width:48px;height:48px;border-radius:50%;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 35%,transparent);background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;transition:border-color .2s,transform .2s}
+.tema:hover{border-color:currentColor;transform:rotate(-15deg)}
+.tema svg{width:19px;height:19px}
+.tema .sol{display:none}
+[data-theme="claro"] .tema .sol{display:block}
+[data-theme="claro"] .tema .luna{display:none}
+.nav .btn{padding:13px 22px;font-size:15px}
+.sello-cn{font-family:var(--fc);fill:#f6f1e7}
+.tinta{fill:currentColor}
+
+/* ---------- INICIO: la foto es el fondo, el plato al centro ---------- */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;color:var(--papel);display:flex;align-items:center}
+.hero .fondo{position:absolute;inset:0}
+.hero .fondo img{width:100%;height:100%;object-fit:cover;object-position:60% 55%;will-change:transform}
+.hero .fondo::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(90deg,rgba(12,10,9,.92) 0%,rgba(12,10,9,.72) 30%,rgba(12,10,9,.18) 60%,rgba(12,10,9,.05) 100%),
+  linear-gradient(180deg,rgba(12,10,9,.55) 0%,transparent 22%,transparent 72%,var(--bg) 100%)}
+.hero .texto{position:relative;z-index:2;padding:0 var(--borde);max-width:760px;margin-top:40px}
+.ante{font:500 12px var(--fb);letter-spacing:.34em;text-transform:uppercase;color:var(--acento);display:flex;align-items:center;gap:14px}
+.hero .ante{color:#ff6a5f}
+.ante .cn{font:26px var(--fc);letter-spacing:.1em}
+.hero h1{font:italic 500 clamp(60px,8.4vw,128px)/.92 var(--fh);margin:22px 0 26px;letter-spacing:-.015em}
+.hero h1 span{display:block}
+.hero p.lead{max-width:470px;color:rgba(246,241,231,.82);font-size:18px;font-weight:300}
+.estado{display:inline-flex;align-items:center;gap:12px;margin:30px 0 34px;padding:11px 20px 11px 15px;border:1px solid rgba(246,241,231,.25);border-radius:999px;font-size:14px;background:rgba(12,10,9,.35);backdrop-filter:blur(6px)}
+.estado i{width:9px;height:9px;border-radius:50%;background:#3bb36b;animation:latido 2s infinite;flex:none}
+.estado.cerrado i{background:#8c8478;animation:none}
+.estado b{font-weight:600}
+.estado span{opacity:.75}
+@keyframes latido{0%{box-shadow:0 0 0 0 rgba(59,179,107,.6)}70%{box-shadow:0 0 0 9px rgba(59,179,107,0)}100%{box-shadow:0 0 0 0 rgba(59,179,107,0)}}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.bajar{position:absolute;z-index:2;left:50%;bottom:30px;transform:translateX(-50%);font-size:11px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;display:flex;flex-direction:column;align-items:center;gap:10px}
+.bajar::after{content:"";width:1px;height:42px;background:linear-gradient(var(--papel),transparent);animation:baja 2s infinite}
+@keyframes baja{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ---------- títulos ---------- */
+.sec{padding:130px 0}
+.titulo{text-align:center;margin-bottom:84px}
+.titulo .ante{justify-content:center}
+.titulo .ante::before,.titulo .ante::after{content:"";width:36px;height:1px;background:var(--acento)}
+.titulo h2{font:italic 500 clamp(44px,5.4vw,76px)/1 var(--fh);margin-top:16px}
+.titulo p{color:var(--muted);margin-top:14px;font-weight:300}
+
+/* ---------- FAVORITOS (3) ---------- */
+.favoritos{background:var(--bg2);transition:background .5s}
+.fav-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;align-items:start}
+.fav{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:52px 22px 22px;text-align:center;transition:transform .3s,border-color .3s,background .5s}
+.fav:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acento) 55%,var(--line))}
+.circulo{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--acento);display:grid;place-items:center;font:30px/1 var(--fc);color:var(--acento);transition:background .5s}
+.fav .cat{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted)}
+.fav h3{font:italic 600 30px/1.05 var(--fh);margin-top:8px}
+.fav p{color:var(--muted);font-size:14px;margin:10px auto 20px;max-width:290px;font-weight:300}
+.fav .foto{aspect-ratio:4/3;border-radius:10px;overflow:hidden}
+.fav .foto img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.fav:hover .foto img{transform:scale(1.03)}
+.fav .precio{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.fav .precio b{font:italic 600 28px var(--fh)}
+.fav .precio a{font-size:14px;font-weight:500;color:var(--acento);display:inline-flex;align-items:center;gap:7px}
+.fav .precio a svg{width:16px;height:16px}
+.fav .precio a:hover{text-decoration:underline;text-underline-offset:4px}
+/* información debajo de cada tarjeta, como en la referencia */
+.info{margin-top:26px;padding:0 4px}
+.info .cab{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--acento);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.info ul{list-style:none}
+.info li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.info li span{flex:1;border-bottom:1px dotted color-mix(in srgb,var(--muted) 50%,transparent);transform:translateY(-4px)}
+.info li b{font-weight:500}
+.ver-mas{display:flex;justify-content:center;margin-top:64px}
+.ver-mas a{border:1px solid var(--line);border-radius:999px;padding:12px 26px;font-size:14px;transition:border-color .2s,transform .2s}
+.ver-mas a:hover{border-color:var(--acento);transform:translateY(-2px)}
+
+/* ---------- CARTA: foto con nombre adentro y botón Pedir; al tocar se voltea ---------- */
+.carta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.tarjeta{perspective:1200px;aspect-ratio:4/5;cursor:pointer;outline:none}
+.tarjeta .giro{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .75s cubic-bezier(.2,.7,.2,1)}
+.tarjeta.volteada .giro{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);overflow:hidden}
+.tarjeta:focus-visible .cara{outline:2px solid var(--acento);outline-offset:3px}
+.frente{color:var(--papel)}
+.frente img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.tarjeta:hover .frente img{transform:scale(1.03)}
+.frente::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.78) 0%,rgba(10,9,8,.15) 38%,rgba(10,9,8,.1) 62%,rgba(10,9,8,.7) 100%)}
+.frente .arriba{position:absolute;z-index:2;top:22px;left:22px;right:22px;text-align:center}
+.frente .cat{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+.frente h3{font:italic 600 28px/1.05 var(--fh);margin-top:6px;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.frente .abajo{position:absolute;z-index:2;left:18px;right:18px;bottom:18px;display:flex;justify-content:space-between;align-items:center}
+.frente .abajo b{font:italic 600 24px var(--fh)}
+.pedir{display:inline-flex;align-items:center;gap:8px;background:#0e0d0c;color:var(--papel);border:1px solid rgba(246,241,231,.3);border-radius:999px;padding:10px 18px;font-size:14px;font-weight:500;transition:transform .2s,border-color .2s}
+.pedir:hover{transform:translateY(-2px);border-color:var(--papel)}
+.pedir svg{width:15px;height:15px}
+.dorso{transform:rotateY(180deg);background:var(--card);border:1px solid var(--line);padding:26px 22px 20px;display:flex;flex-direction:column;text-align:center;transition:background .5s}
+.dorso .cn{font:34px/1 var(--fc);color:var(--acento)}
+.dorso h3{font:italic 600 26px/1.05 var(--fh);margin-top:12px}
+.dorso p{font-size:14.5px;color:var(--muted);margin-top:12px;font-weight:300}
+.dorso .abajo{margin-top:auto;display:flex;justify-content:space-between;align-items:center}
+.dorso .abajo b{font:italic 600 24px var(--fh);color:var(--acento)}
+.dorso .volver{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;justify-content:center;margin-top:14px}
+.nota-carta{text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
+.nota-carta a{color:var(--acento);border-bottom:1px solid currentColor}
+
+/* ---------- CÓMO PEDIR: mitad papel / mitad tinta con curva ---------- */
+/* papel con grano y luz de ventana en diagonal, como la referencia */
+.lienzo{position:relative;color:#141414;overflow:hidden;overflow:clip;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .4 0 0 0 0 .34 0 0 0 .55 -.2'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(118deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 28%,rgba(80,60,40,.07) 46%,rgba(255,255,255,0) 62%,rgba(80,60,40,.05) 100%),#efe8dc}
+.lienzo svg.curva{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.lienzo .tinta-fondo{fill:#121110}
+/* columna libre del lado papel: el título va al centro y baja contigo (sticky) */
+.col-fija{position:absolute;z-index:4;left:0;top:0;bottom:0;width:30%;padding:0 20px}
+.cab-pedir{position:sticky;top:0;text-align:center;display:flex;flex-direction:column;align-items:center}
+.cab-pedir svg{width:96px;height:108px;margin-bottom:16px}
+.cab-pedir svg .tinta{fill:#141414}
+.cab-pedir .ante{color:#c8261e;justify-content:center}
+.cab-pedir h2{font:italic 500 clamp(44px,4vw,62px)/.95 var(--fh);margin:14px 0 18px;white-space:nowrap}
+.cab-pedir p{font-size:13px;letter-spacing:.34em;text-transform:uppercase;line-height:2.1;color:#3d3833}
+.cab-pedir p .sello-mini{display:inline-block;margin-top:16px;width:20px;height:20px;background:#c8261e;border-radius:3px}
+.flor{position:absolute;z-index:1;pointer-events:none;height:auto}
+.caen{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+.caen img{position:absolute;top:-40px;left:0;height:auto;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+/* plato hondo negro visto desde arriba, con la comida adentro */
+.circ{position:absolute;z-index:2;border-radius:50%;will-change:transform;background:radial-gradient(circle at 36% 28%,#3d3d3d 0%,#1b1b1b 34%,#080808 68%);box-shadow:0 36px 48px -20px rgba(0,0,0,.72),0 14px 20px -10px rgba(0,0,0,.55),inset 0 2px 2px rgba(255,255,255,.16),inset 0 -5px 9px rgba(0,0,0,.9)}
+.circ::before{content:"";position:absolute;inset:5%;border-radius:50%;background:#060606;box-shadow:inset 0 0 0 1px rgba(255,255,255,.07),inset 0 4px 8px rgba(0,0,0,.95)}
+.circ img{position:absolute;inset:9%;width:82%;height:82%;border-radius:50%;object-fit:cover}
+.circ::after{content:"";position:absolute;inset:9%;border-radius:50%;box-shadow:inset 0 16px 28px rgba(0,0,0,.72),inset 0 -6px 14px rgba(0,0,0,.4);background:radial-gradient(circle,transparent 60%,rgba(0,0,0,.32) 100%)}
+.circ i{position:absolute;inset:1.2%;border-radius:50%;border:2px solid transparent;border-top-color:rgba(255,255,255,.2);border-left-color:rgba(255,255,255,.08);transform:rotate(-24deg);pointer-events:none}
+.paso{position:absolute;z-index:2;color:var(--papel);display:grid;grid-template-columns:auto 1px 1fr;gap:0 20px;align-items:start}
+.paso .ico{width:34px;height:34px;color:#e0453b;margin-top:4px}
+.paso .ico svg{width:100%;height:100%}
+.paso .linea{background:rgba(246,241,231,.3);height:100%;min-height:110px}
+.paso .num{font:12px var(--fb);letter-spacing:.3em;color:#e0453b}
+.paso h3{font:500 21px/1.2 var(--fb);letter-spacing:.14em;text-transform:uppercase;margin:6px 0 10px}
+.paso p{font-size:15.5px;font-weight:300;color:rgba(246,241,231,.78);max-width:380px}
+.paso p b{color:var(--papel);font-weight:500}
+.paso .guion{display:block;width:26px;height:2px;background:#e0453b;margin-top:16px}
+.aviso-recojo{display:inline-block;margin-top:12px;padding:6px 12px;border:1px solid rgba(224,69,59,.6);border-radius:999px;font-size:13px;color:#ffb0a8}
+
+/* ---------- UBICACIÓN Y HORARIO (sigue la curva, sin efecto) ---------- */
+.lienzo.ubic{padding:110px 0 120px}
+.ubic .cols{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:0}
+.ubic .lado{padding:0 var(--pad)}
+.ubic .lado.izq{padding-right:calc(var(--amp,90px) + 70px)}
+.ubic .lado.der{padding-left:calc(var(--amp,90px) + 70px);color:var(--papel)}
+.ubic h2{font:italic 500 clamp(44px,5vw,70px)/1 var(--fh);margin:14px 0 22px}
+.ubic .izq .ante{color:#c8261e}
+.ubic .der .ante{color:#e0453b}
+.direccion{display:flex;gap:12px;align-items:flex-start;font-size:16px;margin-bottom:22px}
+.direccion svg{width:24px;height:24px;color:#c8261e;flex:none;margin-top:2px}
+.direccion small{display:block;color:#6f675d;font-size:13px}
+.mapa{border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;border:1px solid #e0d7c8;box-shadow:0 24px 50px -28px rgba(0,0,0,.45);background:#e9e2d5}
+.mapa iframe{width:100%;height:100%;border:0;display:block}
+.btn-tinta{margin-top:22px;display:inline-flex;align-items:center;gap:10px;background:#141414;color:var(--papel);border-radius:999px;padding:14px 24px;font-size:15px;font-weight:500;transition:transform .2s}
+.btn-tinta:hover{transform:translateY(-2px)}
+.btn-tinta svg{width:18px;height:18px}
+.horario{list-style:none;margin:8px 0 26px}
+.horario li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid rgba(246,241,231,.14);font-size:16px}
+.horario li span{color:rgba(246,241,231,.7)}
+.horario li.hoy{color:#fff}
+.horario li.hoy span{color:#e0453b;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.chips span{border:1px solid rgba(246,241,231,.25);border-radius:999px;padding:8px 14px;font-size:14px}
+.estado.oscuro{margin:0 0 22px}
+
+/* ---------- PIE DE PÁGINA ---------- */
+.pie{background:var(--bg2);border-top:1px solid var(--line);transition:background .5s;position:relative;overflow:hidden}
+.pie .ancho{padding:0 var(--borde)}
+/* fila 1: marca grande a la izquierda, llamado a la derecha */
+.pie .tope{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:96px 0 64px;border-bottom:1px solid var(--line)}
+.pie .tope .marca svg{width:96px;height:108px}
+.pie .gigante{font:italic 500 clamp(56px,8.6vw,150px)/.9 var(--fh);letter-spacing:-.02em}
+.pie .gigante span{display:block;font:500 13px var(--fb);letter-spacing:.4em;text-transform:uppercase;color:var(--acento);margin-bottom:18px}
+.pie .llamado{text-align:right;max-width:380px}
+.pie .llamado p{color:var(--muted);font-size:16px;font-weight:300;margin-bottom:22px}
+/* fila 2: seis columnas */
+.pie .cols{display:grid;grid-template-columns:repeat(6,1fr);gap:40px;padding:64px 0}
+.pie h4{font:italic 600 27px var(--fh);color:var(--acento);margin-bottom:18px}
+.pie ul{list-style:none;display:flex;flex-direction:column;gap:12px;font-size:16px;color:var(--muted)}
+.pie ul a{transition:color .2s}
+.pie ul a:hover{color:var(--ink)}
+.pie ul b{color:var(--ink);font-weight:500}
+/* fila 3: franja con derechos y volver arriba */
+.pie .franja{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.pie .arriba-btn{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:10px 18px;color:var(--ink);transition:border-color .2s,transform .2s}
+.pie .arriba-btn:hover{border-color:var(--acento);transform:translateY(-2px)}
+.pie .cn-fondo{position:absolute;right:var(--borde);bottom:70px;font:clamp(120px,16vw,260px)/1 var(--fc);color:var(--acento);opacity:.045;pointer-events:none;white-space:nowrap}
+
+/* ---------- WhatsApp flotante ---------- */
+.wa{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.55);transition:transform .2s}
+.wa:hover{transform:translateY(-2px) scale(1.04)}
+.wa svg{width:33px;height:33px;fill:#fff}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){.links{display:none}.carta-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:960px){
+  .fav-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto;row-gap:80px}
+}
+@media (max-width:640px){
+  .nav .fila{height:84px}
+  .marca svg{width:46px;height:52px}
+  .marca b{font-size:22px}
+  .marca small{display:none}
+  .nav .btn span{display:none}
+  .nav .btn{padding:12px 13px}
+  .tema{width:44px;height:44px}
+  .hero .fondo img{object-position:68% 50%}
+  .hero .fondo::after{background:linear-gradient(180deg,rgba(12,10,9,.75) 0%,rgba(12,10,9,.55) 45%,rgba(12,10,9,.35) 70%,var(--bg) 100%)}
+  .hero p.lead{font-size:16px}
+  .estado{flex-wrap:wrap;border-radius:14px;row-gap:2px}
+  .sec{padding:90px 0}
+  .titulo{margin-bottom:64px}
+  .carta-grid{grid-template-columns:repeat(2,1fr);gap:12px}
+  .tarjeta{aspect-ratio:3/4.4}
+  .frente .arriba{top:14px;left:12px;right:12px}
+  .frente h3{font-size:20px}
+  .frente .abajo{left:10px;right:10px;bottom:10px;flex-direction:column;gap:8px}
+  .frente .abajo b{font-size:20px}
+  .pedir{padding:8px 14px;font-size:13px}
+  .dorso{padding:16px 12px 14px}
+  .dorso .cn{font-size:26px}
+  .dorso h3{font-size:19px}
+  .dorso p{font-size:12.5px}
+  .dorso .abajo{flex-direction:column;gap:8px}
+  .dorso .volver{display:none}
+  /* cómo pedir en celular: título arriba, curva a la izquierda */
+  .col-fija{position:relative;width:auto!important;padding:0}
+  .cab-pedir{position:relative;top:auto!important;padding:80px var(--pad) 40px;background:var(--papel);z-index:3}
+  .cab-pedir svg{width:64px;height:72px}
+  .pie .tope{flex-direction:column;align-items:flex-start;padding:72px 0 48px}
+  .pie .tope .marca svg{width:64px;height:72px}
+  .pie .llamado{text-align:left}
+  .paso{grid-template-columns:auto 1fr;gap:0 12px}
+  .paso .linea{display:none}
+  .paso .ico{width:26px;height:26px}
+  .paso h3{font-size:15px;letter-spacing:.1em}
+  .paso p{font-size:13.5px}
+  .numero-grande{display:none}
+  .aviso-recojo{border-radius:12px;font-size:12px}
+  .lienzo.ubic{padding:0}
+  .ubic svg.curva{display:none}
+  .ubic .cols{grid-template-columns:1fr}
+  .ubic .lado{padding:70px var(--pad)!important}
+  .ubic .lado.der{background:#121110}
+  .pie .cols{grid-template-columns:1fr 1fr;gap:34px 20px;padding:48px 0}
+  .pie h4{font-size:23px}
+  .pie ul{font-size:15px}
+  .pie .franja{flex-direction:column;align-items:flex-start}
+}
+@media (min-width:641px) and (max-width:1100px){
+  .pie .cols{grid-template-columns:repeat(3,1fr)}
+  .paso p{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.43 9.43 0 0 1-4.81-1.32l-.34-.2-3.58.94.96-3.49-.23-.36A9.44 9.44 0 0 1 2.6 12c0-5.21 4.24-9.45 9.45-9.45a9.39 9.39 0 0 1 6.68 2.77 9.39 9.39 0 0 1 2.76 6.69c0 5.21-4.24 9.45-9.45 9.45zm8.04-17.49A11.3 11.3 0 0 0 12.04.67C5.78.67.68 5.77.68 12.04c0 2 .52 3.96 1.52 5.68L.58 23.33l5.75-1.51a11.34 11.34 0 0 0 5.7 1.45h.01c6.26 0 11.36-5.1 11.36-11.37 0-3.04-1.18-5.89-3.32-8.04z"/></symbol>
+  <symbol id="i-giro" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.5 2v4h-4M5.5 22v-4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sello" viewBox="0 0 160 180">
+    <g transform="rotate(-4 80 112)">
+      <rect x="22" y="54" width="116" height="116" rx="8" fill="#c8261e"/>
+      <rect x="29" y="61" width="102" height="102" rx="4" fill="none" stroke="#f6f1e7" stroke-width="1.6" opacity=".7"/>
+      <text class="sello-cn" x="104" y="102" font-size="46" text-anchor="middle">最</text>
+      <text class="sello-cn" x="104" y="152" font-size="46" text-anchor="middle">后</text>
+      <text class="sello-cn" x="56" y="102" font-size="46" text-anchor="middle">牛</text>
+      <text class="sello-cn" x="56" y="152" font-size="46" text-anchor="middle">仔</text>
+    </g>
+    <g class="tinta" transform="translate(14 8) rotate(-10 60 30) scale(.95)">
+      <path d="M34 42 C32 26 36 10 47 10 C53 10 56 17 60 17 C64 17 67 10 73 10 C84 10 88 26 86 42 Z"/>
+      <path d="M4 36 C14 46 40 50 60 50 C80 50 106 46 116 36 C112 50 90 58 60 58 C30 58 8 50 4 36 Z"/>
+    </g>
+  </symbol>
+</svg>
+
+<!-- ============ BARRA ============ -->
+<header class="nav" id="nav">
+  <div class="fila">
+    <a href="#inicio" class="marca" aria-label="El Último Vaquero, inicio">
+      <svg viewBox="0 0 160 180"><use href="#i-sello"/></svg>
+      <div><b>El Último Vaquero</b><small>Chifa · Cocina china</small></div>
+    </a>
+    <div class="derecha">
+      <nav class="links">
+        <a href="#favoritos">Favoritos</a>
+        <a href="#carta">Carta</a>
+        <a href="#como-pedir">Cómo pedir</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+      <div class="acciones">
+        <button class="tema" id="tema" aria-label="Cambiar a fondo claro" title="Cambiar fondo">
+          <svg class="luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+          <svg class="sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        </button>
+        <a class="btn" href="https://wa.me/51967226136?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg><use href="#i-wa" fill="currentColor"/></svg><span>Pedir por WhatsApp</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="hero" id="inicio">
+  <div class="fondo"><img id="fondo-hero" src="assets/hero-wok.jpg" alt="Arroz chaufa saltando en el wok sobre el fuego" width="1666" height="1665" fetchpriority="high"></div>
+  <div class="texto">
+    <div class="ante" data-in><span class="cn">最后的牛仔</span>Chifa de barrio</div>
+    <h1 data-in><span>Fuego alto,</span><span>mano firme.</span></h1>
+    <p class="lead" data-in>Chaufa, aeropuerto y tallarín salidos del wok en el momento. Escríbenos por WhatsApp y pasa a recoger tu pedido calientito.</p>
+    <div class="estado" id="estado" data-in><i></i><b>Abierto ahora</b><span>· Todos los días de 12 m. a 11 p. m.</span></div>
+    <div class="cta" data-in>
+      <a class="btn" href="https://wa.me/51967226136?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg><use href="#i-wa" fill="currentColor"/></svg>Pedir por WhatsApp</a>
+      <a class="btn btn-borde" href="#carta">Ver la carta</a>
+    </div>
+  </div>
+  <div class="bajar" aria-hidden="true">Baja</div>
+</section>
+
+<!-- ============ FAVORITOS ============ -->
+<section class="sec favoritos" id="favoritos">
+  <div class="wrap">
+    <div class="titulo">
+      <div class="ante">La casa recomienda</div>
+      <h2>Los favoritos de la casa</h2>
+      <p>Los tres platos que más salen de la cocina.</p>
+    </div>
+    <div class="fav-grid" id="fav-grid"></div>
+    <div class="ver-mas"><a href="#carta">Ver el menú completo</a></div>
+  </div>
+</section>
+
+<!-- ============ CARTA ============ -->
+<section class="sec carta" id="carta">
+  <div class="wrap">
+    <div class="titulo">
+      <div class="ante">Nuestra carta</div>
+      <h2>Menú completo</h2>
+      <p>Toca un plato para ver de qué se trata.</p>
+    </div>
+    <div class="carta-grid" id="carta-grid"></div>
+    <p class="nota-carta">¿Buscas otro plato? Tenemos más sopas, combinados y verduras. <a href="https://wa.me/51967226136?text=Hola%2C%20%C2%BFme%20pasan%20la%20carta%20completa%3F" target="_blank" rel="noopener">Pídenos la carta por WhatsApp</a></p>
+  </div>
+</section>
+
+<!-- ============ CÓMO PEDIR ============ -->
+<section class="lienzo" id="como-pedir">
+  <svg class="curva" id="curva-pedir" aria-hidden="true"></svg>
+  <img class="flor" id="rama-arriba" src="assets/deco/rama-arriba.png" alt="" aria-hidden="true">
+  <img class="flor" id="rama-abajo" src="assets/deco/rama-abajo.png" alt="" aria-hidden="true">
+  <img class="flor" id="hoja-1" src="assets/deco/hoja-1.png" alt="" aria-hidden="true">
+  <img class="flor" id="hoja-2" src="assets/deco/hoja-2.png" alt="" aria-hidden="true">
+  <img class="flor" id="hoja-3" src="assets/deco/hoja-3.png" alt="" aria-hidden="true">
+  <img class="flor" id="petalos-abajo" src="assets/deco/petalos-abajo.png" alt="" aria-hidden="true">
+  <div class="col-fija" id="col-fija">
+  <div class="cab-pedir" id="cab-pedir">
+    <svg viewBox="0 0 160 180" aria-hidden="true"><use href="#i-sello"/></svg>
+    <div class="ante">Sin complicaciones</div>
+    <h2>Cómo pedir</h2>
+    <p>Escribes,<br>cocinamos,<br>recoges.<br><span class="sello-mini" aria-hidden="true"></span></p>
+  </div>
+  </div>
+
+  <!-- platos hondos: y = altura en la sección, x = posición en computadora, t = tamaño (g grande, c chico) -->
+  <div class="circ chico" data-y="0.08" data-x="0.53" data-t="c"><img src="assets/deco-wantan.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></div>
+  <div class="circ" data-y="0.26" data-x="0.38" data-t="g" data-paso="1"><img src="assets/paso1-whatsapp.jpg" alt="Persona haciendo su pedido desde el celular" loading="lazy"><i aria-hidden="true"></i></div>
+  <div class="circ chico" data-y="0.40" data-x="0.64" data-t="c"><img src="assets/carta/sopa-wantan.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></div>
+  <div class="circ" data-y="0.53" data-x="0.47" data-t="g" data-paso="2"><img src="assets/paso2-wok.jpg" alt="Verduras saltando en el wok sobre el fuego" loading="lazy"><i aria-hidden="true"></i></div>
+  <div class="circ chico" data-y="0.67" data-x="0.63" data-t="c"><img src="assets/carta/chijaukay.jpg" alt="" loading="lazy"><i aria-hidden="true"></i></div>
+  <div class="circ" data-y="0.82" data-x="0.40" data-t="g" data-paso="3"><img src="assets/paso3-recojo.jpg" alt="Bolsa de papel con pedido para llevar" loading="lazy"><i aria-hidden="true"></i></div>
+
+
+  <div class="paso" data-para="1">
+    <div class="ico"><svg><use href="#i-wa" fill="currentColor"/></svg></div>
+    <div class="linea"></div>
+    <div>
+      <span class="num">PASO 01</span>
+      <h3>Escríbenos por WhatsApp</h3>
+      <p>Mándanos tu pedido al <b>967 226 136</b>. También puedes elegirlo en la carta y tocar «Pedir»: el mensaje se escribe solo.</p>
+      <span class="guion"></span>
+    </div>
+  </div>
+  <div class="paso" data-para="2">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5c.6 3-2.2 4.4-2.2 7.2a2.6 2.6 0 0 0 5.2.3c1.4 1.3 2.3 3 2.3 4.8A5.3 5.3 0 0 1 12 20a5.3 5.3 0 0 1-5.3-5.2c0-5 5.3-6.6 5.3-12.3z"/><path d="M3 21.5h18"/></svg></div>
+    <div class="linea"></div>
+    <div>
+      <span class="num">PASO 02</span>
+      <h3>Lo preparamos al momento</h3>
+      <p>Te confirmamos el pedido y cuánto demora. Nada se recalienta: todo sale del wok <b>cuando tú lo pides</b>.</p>
+      <span class="guion"></span>
+    </div>
+  </div>
+  <div class="paso" data-para="3">
+    <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+    <div class="linea"></div>
+    <div>
+      <span class="num">PASO 03</span>
+      <h3>Recoges y pagas</h3>
+      <p>Pasa por el local y paga en <b>efectivo o con Yape</b>.</p>
+      <span class="aviso-recojo">Por ahora no hacemos delivery, ¡pero tu pedido te espera listo!</span>
+      <span class="guion"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ UBICACIÓN Y HORARIO ============ -->
+<section class="lienzo ubic" id="ubicacion">
+  <svg class="curva" id="curva-ubic" aria-hidden="true"></svg>
+  <div class="caen" id="caen" aria-hidden="true"></div>
+  <div class="cols">
+    <div class="lado izq">
+      <div class="ante">Dónde estamos</div>
+      <h2>Ubicación</h2>
+      <div class="direccion">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>
+        <div><b id="dir-texto">Dirección por confirmar</b><small>Ubicación de ejemplo en el mapa</small></div>
+      </div>
+      <div class="mapa">
+        <iframe id="mapa" title="Mapa de El Último Vaquero" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Plaza+San+Mart%C3%ADn,+Lima,+Per%C3%BA&z=16&output=embed"></iframe>
+      </div>
+      <a class="btn-tinta" id="como-llegar" href="https://www.google.com/maps/dir/?api=1&destination=Plaza+San+Mart%C3%ADn,+Lima,+Per%C3%BA" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-8-8 18-2-8-8-2z"/></svg>Cómo llegar</a>
+    </div>
+    <div class="lado der">
+      <div class="ante">Te esperamos</div>
+      <h2>Horario</h2>
+      <div class="estado oscuro" id="estado2"><i></i><b>Abierto ahora</b><span>· hasta las 11 p. m.</span></div>
+      <ul class="horario" id="horario"></ul>
+      <div class="chips"><span>Efectivo</span><span>Yape</span><span>Recojo en el local</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ PIE DE PÁGINA ============ -->
+<footer class="pie">
+  <div class="cn-fondo" aria-hidden="true">最后的牛仔</div>
+  <div class="ancho">
+    <div class="tope">
+      <a href="#inicio" class="gigante" aria-label="El Último Vaquero, volver al inicio">
+        <svg viewBox="0 0 160 180" style="width:96px;height:108px;display:block;margin-bottom:20px;color:var(--ink)"><use href="#i-sello"/></svg>
+        <span>Chifa · Cocina china</span>El Último<br>Vaquero</a>
+      <div class="llamado">
+        <p>Chifa de barrio con fuego alto y mano firme. Todo sale del wok en el momento: escríbenos y pasa a recoger.</p>
+        <a class="btn" href="https://wa.me/51967226136?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg><use href="#i-wa" fill="currentColor"/></svg>Pedir por WhatsApp</a>
+      </div>
+    </div>
+    <div class="cols">
+      <div><h4>La casa</h4>
+        <ul><li><a href="#inicio">Inicio</a></li><li><a href="#favoritos">Favoritos</a></li><li><a href="#carta">Menú completo</a></li><li><a href="#como-pedir">Cómo pedir</a></li><li><a href="#ubicacion">Ubicación</a></li></ul></div>
+      <div><h4>Favoritos</h4>
+        <ul><li><a href="#favoritos">Arroz chaufa especial</a></li><li><a href="#favoritos">Aeropuerto especial</a></li><li><a href="#favoritos">Tallarín taypa</a></li><li><a href="#carta">Lomo saltado</a></li></ul></div>
+      <div><h4>Pedidos</h4>
+        <ul><li><a href="https://wa.me/51967226136" target="_blank" rel="noopener"><b>967 226 136</b></a></li><li>Solo por WhatsApp</li><li>Recojo en el local</li><li>Por ahora sin delivery</li></ul></div>
+      <div><h4>Horario</h4>
+        <ul><li><b>Lunes a domingo</b></li><li>12:00 m. – 11:00 p. m.</li><li>Cocina abierta todo el día</li></ul></div>
+      <div><h4>Pagos</h4>
+        <ul><li><b>Efectivo</b></li><li><b>Yape</b></li><li>Pagas al recoger</li></ul></div>
+      <div><h4>Ubicación</h4>
+        <ul><li><b>Dirección por confirmar</b></li><li><a href="#ubicacion">Ver el mapa</a></li><li><a href="https://www.google.com/maps/dir/?api=1&destination=Plaza+San+Mart%C3%ADn,+Lima,+Per%C3%BA" target="_blank" rel="noopener" id="pie-llegar">Cómo llegar</a></li></ul></div>
+    </div>
+    <div class="franja">
+      <span>© 2026 El Último Vaquero · Chifa. Todos los derechos reservados.</span>
+      <a class="arriba-btn" href="#inicio">Volver arriba <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/51967226136?text=Hola%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+const WA = 'https://wa.me/51967226136?text=';
+const pedir = (n,p) => WA + encodeURIComponent(`Hola, quiero pedir: ${n} (S/ ${p})`);
+const icoWA = '<svg><use href="#i-wa" fill="currentColor"/></svg>';
+
+/* ---------- favoritos: 3 platos + información debajo ---------- */
+const favoritos = [
+  {cn:'一', cat:'Chaufas', n:'Arroz chaufa especial', p:'20.00', img:'carta/chaufa-especial',
+   d:'Pollo, chancho asado, langostinos y tortilla de huevo, todo al wok.',
+   mas:'Más chaufas', lista:[['Chaufa de pollo','13.00'],['Chaufa de carne','14.00'],['Chaufa mixto','16.00']]},
+  {cn:'二', cat:'Aeropuertos', n:'Aeropuerto especial', p:'18.00', img:'carta/aeropuerto-especial',
+   d:'Chaufa y tallarín saltado juntos en un solo plato, con carnes surtidas.',
+   mas:'Más aeropuertos', lista:[['Aeropuerto de pollo','14.00'],['Aeropuerto de carne','15.00'],['Aeropuerto con langostino','18.00']]},
+  {cn:'三', cat:'Especial de la casa', n:'Tallarín taypa', p:'25.00', img:'carta/tallarin-taypa',
+   d:'El plato grande de la casa: de todo un poco y para compartir.',
+   mas:'Más especiales', lista:[['Chijaukay','18.00'],['Kanlu wantán','18.00'],['Chancho con tamarindo','17.00']]},
+];
+document.getElementById('fav-grid').innerHTML = favoritos.map(f => `
+  <div class="fav-col">
+    <article class="fav">
+      <div class="circulo">${f.cn}</div>
+      <span class="cat">${f.cat}</span>
+      <h3>${f.n}</h3>
+      <p>${f.d}</p>
+      <div class="foto"><img src="assets/${f.img}.jpg" alt="${f.n}" loading="lazy"></div>
+      <div class="precio"><b>S/ ${f.p}</b><a href="${pedir(f.n,f.p)}" target="_blank" rel="noopener">${icoWA}Pedir</a></div>
+    </article>
+    <div class="info">
+      <div class="cab"><span>${f.mas}</span><span>Precio</span></div>
+      <ul>${f.lista.map(([n,p]) => `<li>${n}<span></span><b>S/ ${p}</b></li>`).join('')}</ul>
+    </div>
+  </div>`).join('');
+
+/* ---------- carta: 16 platos ---------- */
+const carta = [
+  {c:'Chaufas', n:'Arroz chaufa de pollo', p:'13.00', f:'chaufa-pollo', cn:'炒', d:'Arroz al wok con pollo, huevo, cebollita china y sillao. El clásico que nunca falla.'},
+  {c:'Chaufas', n:'Arroz chaufa especial', p:'20.00', f:'chaufa-especial', cn:'炒', d:'Chaufa con pollo, chancho asado, langostinos y tortilla de huevo.'},
+  {c:'Aeropuertos', n:'Aeropuerto especial', p:'18.00', f:'aeropuerto-especial', cn:'飞', d:'Chaufa y tallarín saltado en un solo plato, con carnes surtidas y tortilla.'},
+  {c:'Tallarines', n:'Tallarín de pollo', p:'14.00', f:'tallarin-pollo', cn:'面', d:'Fideo chino saltado al wok con pollo, verduras frescas y salsa de ostión.'},
+  {c:'Especiales', n:'Tallarín taypa', p:'25.00', f:'tallarin-taypa', cn:'特', d:'Tallarín con pollo, chancho, langostinos, wantán frito y verduras. Para compartir.'},
+  {c:'Especiales', n:'Kanlu wantán', p:'18.00', f:'kanlu-wantan', cn:'特', d:'Wantán frito crocante bañado en salsa agridulce con piña, pimiento y carnes.'},
+  {c:'Especiales', n:'Chijaukay', p:'18.00', f:'chijaukay', cn:'特', d:'Pollo frito crujiente en salsa oscura de ostión, con ajonjolí y cebollita china.'},
+  {c:'Especiales', n:'Chancho con tamarindo', p:'17.00', f:'chancho-tamarindo', cn:'特', d:'Chancho dorado en salsa de tamarindo, entre dulce y ácida.'},
+  {c:'Especiales', n:'Pollo con piña', p:'17.00', f:'pollo-pina', cn:'特', d:'Trozos de pollo con piña y pimiento en salsa agridulce.'},
+  {c:'Especiales', n:'Chicharrón de pollo', p:'18.00', f:'chicharron-pollo', cn:'特', d:'Pollo marinado y frito: crocante por fuera, jugoso por dentro.'},
+  {c:'Especiales', n:'Pollo con salsa de ostión', p:'18.00', f:'pollo-ostion', cn:'特', d:'Pollo salteado con verduras en salsa de ostión.'},
+  {c:'Criollos', n:'Lomo saltado', p:'15.00', f:'lomo-saltado', cn:'炒', d:'Carne al wok con cebolla, tomate y papas fritas, con su arroz blanco.'},
+  {c:'Verduras', n:'Verdura saltada con langostino', p:'20.00', f:'verdura-langostino', cn:'菜', d:'Verduras frescas al wok con langostinos y salsa de ostión.'},
+  {c:'Sopas', n:'Sopa wantán', p:'10.00', f:'sopa-wantan', cn:'汤', d:'Caldo casero con wantanes rellenos y cebollita china.'},
+  {c:'Sopas', n:'Wantán especial', p:'15.00', f:'wantan-especial', cn:'汤', d:'Sopa con wantanes, pollo, chancho asado, langostinos y verduras.'},
+  {c:'Sopas', n:'Sopa de pato', p:'18.00', f:'sopa-pato', cn:'汤', d:'Caldo de pato con fideos, verduras y su toque de kion.'},
+];
+document.getElementById('carta-grid').innerHTML = carta.map(t => `
+  <div class="tarjeta" tabindex="0" role="button" aria-label="${t.n}, S/ ${t.p}. Toca para ver la descripción">
+    <div class="giro">
+      <div class="cara frente">
+        <img src="assets/carta/${t.f}.jpg" alt="${t.n}" loading="lazy">
+        <div class="arriba"><span class="cat">${t.c}</span><h3>${t.n}</h3></div>
+        <div class="abajo"><b>S/ ${t.p}</b><a class="pedir" href="${pedir(t.n,t.p)}" target="_blank" rel="noopener">${icoWA}Pedir</a></div>
+      </div>
+      <div class="cara dorso">
+        <span class="cn" aria-hidden="true">${t.cn}</span>
+        <h3>${t.n}</h3>
+        <p>${t.d}</p>
+        <div class="abajo"><b>S/ ${t.p}</b><a class="pedir" href="${pedir(t.n,t.p)}" target="_blank" rel="noopener">${icoWA}Pedir</a></div>
+        <span class="volver"><svg width="13" height="13"><use href="#i-giro"/></svg>Toca para volver</span>
+      </div>
+    </div>
+  </div>`).join('');
+document.querySelectorAll('.tarjeta').forEach(t => {
+  const voltear = () => t.classList.toggle('volteada');
+  t.addEventListener('click', e => { if (!e.target.closest('a')) voltear(); });
+  t.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); voltear(); } });
+});
+
+/* ---------- curva papel/tinta (cómo pedir y ubicación) ---------- */
+const NS = 'http://www.w3.org/2000/svg';
+function azar(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* curva suave que pasa por los puntos (Catmull-Rom → Bézier) */
+function suave(pts){
+  let d = `M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i-1] || pts[i], p1 = pts[i], p2 = pts[i+1], p3 = pts[i+2] || p2;
+    d += ` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`;
+  }
+  return d;
+}
+/* lado negro con textura de pizarra */
+function pintarTinta(svg, id, W, H, contorno){
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = `<defs>
+    <filter id="f-${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0045 .009" numOctaves="4" seed="9"/><feColorMatrix values="0 0 0 0 .2  0 0 0 0 .195  0 0 0 0 .19  .9 0 0 0 -.46"/></filter>
+    <filter id="g-${id}" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 .9 -.4"/></filter>
+    <clipPath id="c-${id}"><path d="${contorno}"/></clipPath></defs>
+    <path class="tinta-fondo" d="${contorno}"/>
+    <g clip-path="url(#c-${id})"><rect width="${W}" height="${H}" filter="url(#f-${id})"/><rect width="${W}" height="${H}" filter="url(#g-${id})" opacity=".25"/></g>`;
+}
+/* curva de ubicación (onda simple) que arranca donde terminó la de cómo pedir */
+function dibujarCurva(svg, W, H, y0, cx, A, tramo, xIni){
+  const n = Math.max(1, Math.round((H - y0) / tramo)), seg = (H - y0) / n;
+  const pts = []; for (let k = 0; k <= n; k++) pts.push([k === 0 ? (xIni ?? cx) : k === n ? cx : cx + (k % 2 ? A : -A), y0 + k * seg]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let k = 1; k <= n; k++) { const [x0,ya] = pts[k-1], [x1,yb] = pts[k]; d += ` C${x0},${ya + seg/2} ${x1},${yb - seg/2} ${x1},${yb}`; }
+  pintarTinta(svg, 'ubic', W, H, `M${pts[0][0]},0 ` + d.replace(/^M/, 'L') + ` L${W},${H} L${W},0 Z`);
+}
+
+/* forma de la curva medida de la referencia (y, x en una imagen de 756 × 1344) */
+const CURVA_REF = [[0,370],[96,330],[192,372],[288,440],[384,446],[448,415],[544,350],[640,297],[704,294],[768,311],[896,373],[960,416],[1056,440],[1152,423],[1248,310],[1344,245]];
+
+/* pincel seco: muchas cerdas finas que siguen la curva por el lado del papel */
+function pincel(xAt, ya, yb, off, ancho, colores, n, rnd, minX, opac){
+  let out = '';
+  for (let i = 0; i < n; i++) {
+    const u = (i + .5) / n - .5, col = colores[Math.floor(rnd()*colores.length)];
+    let d = '', abierto = false;
+    for (let y = ya; y <= yb; y += 5) {
+      const t = (y - ya) / (yb - ya), env = Math.pow(Math.sin(Math.PI * t), .55);
+      const vivo = Math.abs(u) < .5 * env + (rnd() - .5) * .06;
+      if (!vivo) { abierto = false; continue; }
+      const x = Math.max(minX, xAt(y) - off(t) + u * ancho * (.35 + .65 * env));
+      d += (abierto ? ' L' : ' M') + x.toFixed(1) + ',' + y.toFixed(1); abierto = true;
+    }
+    if (!d) continue;
+    const corte = rnd() < .45 ? ` stroke-dasharray="${(60 + rnd()*260).toFixed(0)} ${(3 + rnd()*26).toFixed(0)}"` : '';
+    out += `<path d="${d}" stroke="${col}" stroke-width="${(ancho / n * (1.3 + rnd()*1.2)).toFixed(2)}" opacity="${(opac[0] + rnd()*(opac[1]-opac[0])).toFixed(2)}" fill="none" stroke-linecap="round"${corte}/>`;
+  }
+  return out;
+}
+/* polvitos: ají molido, hojuelas, pimienta dorada, ajonjolí y hierbas, como en la referencia */
+const POLVO = {rojo:['#a3160f','#c4241a','#d8391f','#e2552a','#b51c12','#8e120c'], oro:['#d6a64a','#e8c46c','#c98a3a','#f2dca0'], hierba:['#9a9a4a','#7f8a3a','#b8b070','#a68f45']};
+function polvo(xAt, W, H, y0, alto, minX, k, rnd){
+  const grupos = [
+    [.00,.15,-1,110,240,'rojo'], [.02,.12,1,40,60,'oro'], [.18,.36,1,70,240,'rojo'], [.28,.34,-1,30,50,'rojo'],
+    [.37,.46,-1,120,150,'hierba'], [.55,.72,-1,150,230,'rojo'], [.66,.76,1,50,55,'trozos'], [.70,1,1,80,420,'rojo'], [.88,.95,-1,90,120,'rojo']];
+  let s = '';
+  const tomar = a => a[Math.floor(rnd()*a.length)];
+  for (const [a, b, lado, sp, n, mezcla] of grupos) {
+    for (let i = 0; i < n * (k < 1 ? .6 : 1); i++) {
+      const y = y0 + (a + rnd() * (b - a)) * alto, dist = Math.min(sp * 2.6, -Math.log(rnd() + 1e-6) * sp * .45) * k;
+      const x = xAt(y) + lado * (dist + 2);
+      if (x < minX || x > W - 4 || y > H - 2) continue;
+      const r = rnd();
+      let tipo = 'polvo', col = tomar(POLVO.rojo);
+      if (mezcla === 'rojo') { if (r > .9) tipo = 'trozo'; else if (r > .85) tipo = 'ajonjoli'; else if (r > .7) col = tomar(POLVO.oro); }
+      else if (mezcla === 'oro') { if (r < .6) col = tomar(POLVO.oro); else if (r > .9) tipo = 'ajonjoli'; }
+      else if (mezcla === 'hierba') { if (r < .45) col = tomar(POLVO.hierba); else if (r < .75) col = tomar(POLVO.oro); else if (r > .95) tipo = 'trozo'; }
+      else if (mezcla === 'trozos') { if (r < .6) tipo = 'trozo'; }
+      if (tipo === 'polvo') s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${((.6 + rnd()*1.5) * k).toFixed(2)}" fill="${col}"/>`;
+      else if (tipo === 'ajonjoli') s += `<ellipse transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(rnd()*180).toFixed(0)})" rx="${(1.1*k).toFixed(1)}" ry="${(2.3*k).toFixed(1)}" fill="#efe1bd"/>`;
+      else {
+        const rr = (2.6 + rnd() * 5) * k; let p = '';
+        for (let j = 0; j < 6; j++) { const ang = j / 6 * Math.PI * 2 + rnd() * .7, dd = rr * (.5 + rnd() * .6); p += `${(x + Math.cos(ang) * dd).toFixed(1)},${(y + Math.sin(ang) * dd).toFixed(1)} `; }
+        s += `<polygon points="${p}" fill="${tomar(POLVO.rojo)}"/><circle cx="${(x - rr*.25).toFixed(1)}" cy="${(y - rr*.25).toFixed(1)}" r="${(rr*.28).toFixed(1)}" fill="#ef5a3c" opacity=".55"/>`;
+      }
+    }
+  }
+  return s;
+}
+
+function acomodar(){
+  const W = innerWidth, movil = W <= 640, pad = movil ? 16 : Math.min(72, Math.max(20, W * .05));
+  const sec = document.getElementById('como-pedir'), cab = document.getElementById('cab-pedir'), col = document.getElementById('col-fija');
+  const y0 = movil ? cab.offsetHeight : 0;
+  const alto = movil ? 1400 : Math.max(2100, W * 1.5);
+  const H = y0 + alto; sec.style.height = H + 'px';
+  // la curva sigue la forma de la referencia; en celular se angosta hacia la izquierda
+  const X = f => movil ? W * (.25 + (f - .46) * .45) : W * f;
+  const pts = CURVA_REF.map(([y, x]) => [X(x / 756), y0 + y / 1344 * alto]);
+  pts.unshift([pts[0][0], 0]);
+  const curva = suave(pts.slice(1));
+  const svg = document.getElementById('curva-pedir');
+  pintarTinta(svg, 'pedir', W, H, `M${pts[0][0]},0 L${pts[1][0]},${pts[1][1]} ` + curva.replace(/^M[^ ]+/, '') + ` L${W},${H} L${W},0 Z`);
+  const guia = document.createElementNS(NS, 'path'); guia.setAttribute('d', curva); guia.setAttribute('fill', 'none'); svg.appendChild(guia);
+  const L = guia.getTotalLength(), tabla = [];
+  for (let i = 0; i <= 500; i++) { const p = guia.getPointAtLength(L * i / 500); tabla.push([p.y, p.x]); }
+  const xAt = y => { if (y <= y0) return pts[1][0]; let best = tabla[0]; for (const t of tabla) if (Math.abs(t[0]-y) < Math.abs(best[0]-y)) best = t; return best[1]; };
+
+  // platos: x según la referencia (data-x), y a lo largo de la sección (data-y)
+  const G = movil ? 136 : Math.min(330, W * .23), C = movil ? 78 : Math.min(175, W * .12);
+  const posY = {};
+  let libreX = W;
+  sec.querySelectorAll('.circ').forEach(c => {
+    const g = c.dataset.t === 'g', s = g ? G : C, y = y0 + parseFloat(c.dataset.y) * alto;
+    const x = movil ? (g ? W * .27 : W * .27 + G * .42) : W * parseFloat(c.dataset.x);
+    Object.assign(c.style, {width:s+'px', height:s+'px', left:(x - s/2)+'px', top:(y - s/2)+'px'});
+    if (g) libreX = Math.min(libreX, x - s/2 - 44);
+    if (c.dataset.paso) posY[c.dataset.paso] = {x, y, r:s/2};
+  });
+  if (movil) libreX = 0;
+  sec.querySelectorAll('.paso').forEach(p => {
+    const o = posY[p.dataset.para];
+    let curvaMax = 0; for (let y = o.y - 170; y <= o.y + 170; y += 10) curvaMax = Math.max(curvaMax, xAt(y));
+    const left = Math.max(o.x + o.r + (movil ? 12 : 50), movil ? 0 : curvaMax + 46);
+    Object.assign(p.style, {left:left+'px', width:(W - left - pad)+'px'});
+    p.style.top = (o.y - Math.min(p.offsetHeight/2, o.r + 10)) + 'px';
+  });
+
+  // flores de la referencia
+  const e = movil ? .55 : Math.min(1.3, W / 1100);
+  const pon = (id, css) => Object.assign(document.getElementById(id).style, css);
+  const altoArriba = 382 * e, altoAbajo = 240 * e;
+  pon('rama-arriba', {width:300*e+'px', left:'0px', top:(movil ? y0 - 30 : 0)+'px'});
+  pon('rama-abajo', {width:308*e+'px', left:'0px', top:(H - altoAbajo)+'px'});
+  pon('petalos-abajo', {width:68*e+'px', left:(movil ? W*.55 : W*.56)+'px', top:(H - 85*e)+'px'});
+  const yH1 = y0 + .55 * alto, yH2 = y0 + .65 * alto, yH3 = y0 + .72 * alto;
+  pon('hoja-1', {width:58*e+'px', left:Math.max(libreX + 6, xAt(yH1) - (movil ? 50 : W*.12))+'px', top:yH1+'px'});
+  pon('hoja-2', {width:91*e+'px', left:Math.max(libreX + 6, xAt(yH2) - (movil ? 60 : W*.15))+'px', top:yH2+'px'});
+  pon('hoja-3', {width:40*e+'px', left:(movil ? W*.86 : W*.8)+'px', top:yH3+'px', display:movil ? 'none' : ''});
+
+  // columna del título: centrada en el papel, baja contigo y no pisa flores ni platos
+  if (!movil) {
+    col.style.width = libreX + 'px';
+    col.style.paddingTop = (altoArriba + 30) + 'px';
+    col.style.bottom = (altoAbajo + 30) + 'px';
+    cab.style.top = Math.max(124, (innerHeight - cab.offsetHeight) / 2) + 'px';
+  } else { col.style.width = ''; col.style.paddingTop = ''; col.style.bottom = ''; cab.style.top = ''; }
+
+  // pincel rojo en forma de C (como la referencia), sombra de pincel gris y polvitos
+  const rnd = azar(21), k = movil ? .5 : Math.min(1.2, W / 1200), minX = movil ? 4 : libreX + 8;
+  const ya = y0 + .405 * alto, yb = y0 + .73 * alto, maxOff = movil ? W * .07 : Math.min(W * .11, 150);
+  let deco = pincel(xAt, ya + .03*alto, yb - .05*alto, t => maxOff * .45 * Math.sin(Math.PI * t) + 6, 22 * k, ['#1d1c1b','#2b2927','#3a3734'], 18, rnd, minX, [.25, .6]);
+  deco += pincel(xAt, ya, yb, t => maxOff * Math.sin(Math.PI * t) + 4, 34 * k, ['#b3150e','#c8261e','#a01009','#d1301f'], 26, rnd, minX, [.55, .95]);
+  // hilo rojo fino que sigue la curva después del trazo
+  let hilo = ''; for (let y = yb - .06*alto; y <= yb + .16*alto; y += 6) { const t = (y - (yb - .06*alto)) / (.22*alto); hilo += (hilo ? ' L' : 'M') + Math.max(minX, xAt(y) - 10 - 26*k*Math.sin(Math.PI*t)).toFixed(1) + ',' + y.toFixed(1); }
+  deco += `<path d="${hilo}" stroke="#c8261e" stroke-width="${1.4*k+.4}" fill="none" opacity=".8"/>`;
+  deco += polvo(xAt, W, H, y0, alto, minX, k, rnd);
+  svg.insertAdjacentHTML('beforeend', `<g>${deco}</g>`);
+
+  // ubicación y horario: la curva continúa desde donde terminó
+  const ub = document.getElementById('ubicacion');
+  ub.style.setProperty('--amp', (W * .05) + 'px');
+  if (!movil) dibujarCurva(document.getElementById('curva-ubic'), W, ub.offsetHeight, 0, W * .52, W * .05, ub.offsetHeight / 2, pts[pts.length - 1][0]);
+}
+acomodar();
+let tAcomodo; addEventListener('resize', () => { clearTimeout(tAcomodo); tAcomodo = setTimeout(() => { acomodar(); window.ScrollTrigger && ScrollTrigger.refresh(); }, 150); });
+document.fonts && document.fonts.ready.then(() => { acomodar(); window.ScrollTrigger && ScrollTrigger.refresh(); });
+
+/* ---------- horario de la semana ---------- */
+(function(){
+  const dias = ['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+  const hoy = new Intl.DateTimeFormat('es-PE',{timeZone:'America/Lima',weekday:'long'}).format(new Date()).toLowerCase();
+  document.getElementById('horario').innerHTML = dias.map(d =>
+    `<li class="${d.toLowerCase() === hoy ? 'hoy' : ''}">${d}${d.toLowerCase() === hoy ? ' · hoy' : ''}<span>12:00 m. – 11:00 p. m.</span></li>`).join('');
+})();
+
+/* ---------- abierto / cerrado (hora de Lima) ---------- */
+(function(){
+  const h = +new Intl.DateTimeFormat('en-GB',{timeZone:'America/Lima',hour:'numeric',hour12:false}).format(new Date());
+  if (!(h >= 12 && h < 23)) {
+    const el = document.getElementById('estado');
+    el.classList.add('cerrado');
+    el.querySelector('b').textContent = 'Cerrado ahora';
+    el.querySelector('span').textContent = '· Abrimos todos los días a las 12 m.';
+    const e2 = document.getElementById('estado2');
+    e2.classList.add('cerrado');
+    e2.querySelector('b').textContent = 'Cerrado ahora';
+    e2.querySelector('span').textContent = '· abrimos a las 12 m.';
+  }
+})();
+
+/* ---------- tema oscuro / claro ---------- */
+const raiz = document.documentElement, btnTema = document.getElementById('tema');
+const guardado = localStorage.getItem('tema-vaquero'); if (guardado) raiz.dataset.theme = guardado;
+const rotular = () => btnTema.setAttribute('aria-label', raiz.dataset.theme === 'oscuro' ? 'Cambiar a fondo claro' : 'Cambiar a fondo oscuro');
+rotular();
+btnTema.addEventListener('click', () => { raiz.dataset.theme = raiz.dataset.theme === 'oscuro' ? 'claro' : 'oscuro'; localStorage.setItem('tema-vaquero', raiz.dataset.theme); rotular(); });
+
+/* ---------- barra sólida al bajar ---------- */
+const nav = document.getElementById('nav');
+const barra = () => nav.classList.toggle('solida', scrollY > 60);
+addEventListener('scroll', barra, {passive:true}); barra();
+
+/* ---------- animaciones ---------- */
+if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Inicio: entra una vez al cargar; la foto se acerca suave y al bajar se mueve más lento (parallax)
+  gsap.from('#fondo-hero', {scale:1.14, duration:2.2, ease:'power2.out'});
+  gsap.from('[data-in]', {y:34, opacity:0, duration:.9, stagger:.1, ease:'power3.out', delay:.2});
+  gsap.to('#fondo-hero', {yPercent:14, ease:'none', scrollTrigger:{trigger:'.hero', start:'top top', end:'bottom top', scrub:true}});
+
+  // Favoritos: las tarjetas bajan desde arriba y se acomodan mientras bajas
+  gsap.utils.toArray('.fav-col').forEach((col, i) => {
+    gsap.from(col, {y:-240, opacity:0, rotation:(i-1)*3, ease:'power2.out',
+      scrollTrigger:{trigger:'#fav-grid', start:`top ${95 - i*7}%`, end:`top ${42 - i*7}%`, scrub:.6}});
+  });
+
+  // Carta: los cuadros entran de izquierda a derecha
+  gsap.utils.toArray('.tarjeta').forEach((t, i) => {
+    gsap.from(t, {x:-180 - (i%4)*40, opacity:0, ease:'power2.out',
+      scrollTrigger:{trigger:t, start:'top 96%', end:'top 62%', scrub:.6}});
+  });
+
+  // Cómo pedir: cada círculo cae desde arriba a su sitio; luego aparece su paso
+  gsap.utils.toArray('#como-pedir .circ').forEach(c => {
+    gsap.from(c, {y:-340, opacity:0, rotation:-12, ease:'power2.out',
+      scrollTrigger:{trigger:c, start:'top 100%', end:'top 52%', scrub:.6}});
+  });
+  gsap.utils.toArray('#como-pedir .paso').forEach(p => {
+    gsap.from(p, {opacity:0, x:p.classList.contains('paso') ? 40 : -30, ease:'power2.out',
+      scrollTrigger:{trigger:p, start:'top 78%', end:'top 52%', scrub:.6}});
+  });
+
+  // Ubicación y horario: los pétalos de la flor caen sobre las dos mitades
+  const capa = document.getElementById('caen'), rndP = azar(11);
+  const PETALOS = [['petalo-1',47],['petalo-2',26],['petalo-3',24],['petalo-4',24],['petalo-5',21],['petalo-6',45],['petalo-1',47],['petalo-3',24],['florcita',55]];
+  let lluvia = null;
+  const soltar = () => {
+    const W = capa.offsetWidth, H = capa.offsetHeight;
+    const el = document.createElement('img'), cual = PETALOS[Math.floor(rndP() * PETALOS.length)];
+    el.src = 'assets/deco/' + cual[0] + '.png'; el.alt = ''; el.style.width = (cual[1] * (W < 641 ? .8 : 1.1 + rndP() * .5)) + 'px';
+    capa.appendChild(el);
+    const x0 = rndP()*W, dur = 7 + rndP()*6;
+    gsap.set(el, {x:x0, y:-30, rotation:rndP()*360});
+    gsap.to(el, {y:H + 40, rotation:'+=' + (240 + rndP()*360), duration:dur, ease:'none', onComplete:() => el.remove()});
+    gsap.to(el, {x:x0 + (rndP() - .5)*240, duration:dur/3, ease:'sine.inOut', yoyo:true, repeat:3});
+  };
+  ScrollTrigger.create({trigger:'#ubicacion', start:'top 85%', end:'bottom top',
+    onToggle:self => { clearInterval(lluvia); if (self.isActive) { for (let i = 0; i < 6; i++) soltar(); lluvia = setInterval(soltar, 380); } }});
+}
+</script>
+</body>
+</html>

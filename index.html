@@ -211,7 +211,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:cent
 .pl-count i b{position:absolute;left:0;top:-1px;height:3px;background:var(--crema);transition:width .6s}
 
 /* PROYECTOS: monitor retro de los 70 con la web nítida; la misma captura desenfocada de fondo */
-.pj{position:relative;height:520vh}
+.pj{position:relative;height:620vh}
 .pj-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#111317;color:var(--crema)}
 .pj-bg{position:absolute;inset:-5%}
 .pj-bg div{position:absolute;inset:0;background:center/cover;filter:blur(24px) saturate(1.15) brightness(.62);opacity:0;transition:opacity .9s}
@@ -469,6 +469,33 @@ nav .menu a,nav .pill{transition:color .3s,border-color .3s}
   .ft-god{width:42vw}
   .ft-ring{width:62vw}
 }
+
+/* proyectos: video del recorrido en la pantalla + vista completa */
+.crt .screen video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0;transition:opacity .5s}
+.crt .screen video.on{opacity:1}
+.pj-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.pj-text .pj-btns .btn{margin-top:0}
+.pj-text .btn.sec{color:var(--crema);border-color:var(--crema);cursor:pointer}
+.pv{position:fixed;inset:0;z-index:90;background:rgba(8,9,11,.94);backdrop-filter:blur(8px);display:flex;flex-direction:column;color:var(--crema);font-family:var(--texto)}
+.pv[hidden]{display:none}
+.pv-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 4vw;border-bottom:1px solid rgba(242,242,239,.12)}
+.pv-t{display:flex;flex-direction:column;gap:2px;min-width:0}.pv-t span{font:600 10.5px var(--texto);letter-spacing:2px;text-transform:uppercase;color:var(--mostaza)}.pv-t b{font:900 26px/1 var(--titulo);font-variation-settings:'SOFT' 100,'WONK' 1}
+.pv-dev{display:flex;background:rgba(242,242,239,.08);border:1px solid rgba(242,242,239,.18);border-radius:999px;padding:4px}
+.pv-dev button{border:0;background:none;color:var(--crema);font:600 12px var(--texto);letter-spacing:1px;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:.7}
+.pv-dev button.on{background:var(--naranja);opacity:1}
+.pv-r{display:flex;align-items:center;gap:12px}
+.pv-open{color:var(--crema);font:600 12px var(--texto);letter-spacing:1px;text-decoration:none;border:1px solid rgba(242,242,239,.4);border-radius:999px;padding:9px 14px}
+.pv-open[hidden]{display:none}
+.pv-x{width:42px;height:42px;border-radius:50%;border:1px solid rgba(242,242,239,.4);background:none;color:var(--crema);font-size:16px;cursor:pointer}
+.pv-body{flex:1;min-height:0;display:grid;place-items:center;padding:22px 4vw}
+.pv-frame{position:relative;width:min(100%,calc((100vh - 170px) * 1.6));aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:#000;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);border:1px solid rgba(242,242,239,.15)}
+.pv-frame::before{content:"";display:block;height:28px;background:#1B1D22 radial-gradient(circle at 16px 14px,#ff5f57 4px,transparent 5px),radial-gradient(circle at 32px 14px,#febc2e 4px,transparent 5px);background-color:#1B1D22}
+.pv-frame>video,.pv-frame>.pv-if{position:absolute;left:0;right:0;top:28px;bottom:0;width:100%;height:calc(100% - 28px);object-fit:cover;object-position:top;border:0;background:#000}
+.pv-if{overflow:hidden}.pv-if iframe{border:0;transform-origin:0 0;display:block}
+.pv.m .pv-frame{width:auto;height:min(100%,760px);aspect-ratio:390/844;border-radius:42px;border:10px solid #111317;outline:1px solid rgba(242,242,239,.2)}
+.pv.m .pv-frame::before{content:none}
+.pv.m .pv-frame>video,.pv.m .pv-frame>.pv-if{top:0;height:100%}
+.pv-note{text-align:center;font-size:12px;opacity:.6;padding:0 4vw 14px}
+@media (max-width:760px){.pv-bar{flex-wrap:wrap;padding:12px 5vw}.pv-t b{font-size:20px}.pv-dev{order:3;width:100%;justify-content:center}.pv-open{display:none}.pv-body{padding:14px 5vw}}
 </style>
 <style id="jedx-logo">.logo{display:inline-flex !important;align-items:center;gap:10px;font:inherit !important;color:inherit !important;-webkit-text-stroke:0 !important;text-shadow:none !important;transform:none !important;text-decoration:none}.logo .lg-ic{width:40px;height:40px;flex:none}.logo .lg-wm{display:block;width:72px;height:24px;background:var(--fg,#F2F2EF);-webkit-mask:url(assets/img/jedx-wordmark-claro.png) left center/contain no-repeat;mask:url(assets/img/jedx-wordmark-claro.png) left center/contain no-repeat}@media(max-width:700px){.logo .lg-ic{width:32px;height:32px}.logo .lg-wm{width:58px;height:19px}}</style>
 </head>
@@ -564,16 +591,26 @@ nav .menu a,nav .pill{transition:color .3s,border-color .3s}
   <div class="pl-count"><span id="plN">01</span><i><b id="plBar"></b></i><span>06</span></div>
 </section>
 
+
+<div class="pv" id="pv" role="dialog" aria-modal="true" aria-labelledby="pvName" hidden>
+  <div class="pv-bar">
+    <div class="pv-t"><span id="pvCat"></span><b id="pvName"></b></div>
+    <div class="pv-dev" role="group" aria-label="Ver en"><button type="button" data-d="pc" class="on">Computadora</button><button type="button" data-d="m">Celular</button></div>
+    <div class="pv-r"><a class="pv-open" id="pvOpen" target="_blank" rel="noopener">Abrir la web ↗</a><button type="button" class="pv-x" id="pvX" aria-label="Cerrar">✕</button></div>
+  </div>
+  <div class="pv-body" id="pvBody"><div class="pv-frame" id="pvFrame"></div></div>
+  <p class="pv-note" id="pvNote"></p>
+</div>
 <section class="pj" id="proyectos">
   <div class="pj-stage">
     <div class="pj-bg" id="pjBg"></div><div class="pj-shade"></div><div class="pj-grain"></div>
     <div class="pj-kick">04 · Proyectos</div>
     <div class="crt" id="pjCrt">
-      <div class="case"><div class="bezel"><div class="screen" id="pjScreen"><img id="pjImg" alt="Captura de la web del proyecto"><div class="scan"></div><div class="roll"></div><div class="glass"></div></div></div>
+      <div class="case"><div class="bezel"><div class="screen" id="pjScreen"><img id="pjImg" alt="Captura de la web del proyecto"><video id="pjVid" muted loop playsinline preload="none" aria-hidden="true"></video><div class="scan"></div><div class="roll"></div><div class="glass"></div></div></div>
         <div class="panel"><div class="badge">Jedx</div><div class="knob"></div><div class="knob k2"></div><div class="slots"><i></i><i></i><i></i><i></i></div><div class="stripes"></div></div><span class="led"></span></div>
       <div class="foot"></div>
     </div>
-    <div class="pj-text" id="pjText"><div class="cat" id="pjCat"></div><h3 id="pjName"></h3><p id="pjDesc"></p><a class="btn" id="pjGo" target="_blank" rel="noopener">Quiero algo así →</a></div>
+    <div class="pj-text" id="pjText"><div class="cat" id="pjCat"></div><h3 id="pjName"></h3><p id="pjDesc"></p><div class="pj-btns"><button class="btn sec" id="pjView" type="button">Ver la web completa ↗</button><a class="btn" id="pjGo" target="_blank" rel="noopener">Quiero algo así →</a></div></div>
     <div class="pj-quote" id="pjQuote"><q id="pjQ"></q><span id="pjF"></span></div>
     <div class="pj-count"><button id="pjPrev" aria-label="Proyecto anterior">←</button><span id="pjN">01 / 05</span><button id="pjNext" aria-label="Proyecto siguiente">→</button></div>
     <div class="pj-tape" aria-hidden="true"><div id="pjTape"><span></span><span></span><span></span><span></span></div></div>
@@ -875,16 +912,19 @@ showPlan(0);
 
 // PROYECTOS: monitor retro con la web nítida y la misma captura desenfocada de fondo
 const PJ=[
- {n:'Caoba',img:'caoba.png',c:'Branding · Web y tienda en línea',t:'Chocolatería de origen peruano, con colección interactiva y pedidos en línea.',q:'Queríamos que el chocolate peruano se viera premium.',f:'Proyecto real'},
- {n:'DEPAR',img:'depar.png',c:'Web inmobiliaria · Scroll cinematográfico',t:'Condominio en Lima: la casa se construye mientras bajas, con cotizador de cuotas y agenda de visitas.',q:'Antes mostrábamos las casas por fotos en WhatsApp.',f:'Del plano a tu puerta'},
- {n:'Iglui',img:'iglui.png',c:'Web de turismo · Experiencia inmersiva',t:'Reservas para refugios de hielo, con un iglú que se arma con el scroll y modo día y noche.',q:'Queríamos que la gente sintiera la experiencia antes de reservar.',f:'Duerme bajo el cielo'},
- {n:'Hambur',img:'hambur.png',c:'Branding · Web y pedidos en línea',t:'Smash burgers en Lima: la hamburguesa se arma al bajar, con carta y carrito de pedidos.',q:'Hecha para ganar.',f:'Pide para recoger o delivery'},
+ {n:'El Último Vaquero',img:'vaquero.jpg',vid:'vaquero',live:'proyectos/el-ultimo-vaquero/',c:'Logotipo · Web de chifa',t:'Chifa de barrio en Lima: logotipo de sello chino, carta completa con pestañas y pedidos por WhatsApp para recoger en el local.',q:'Hoy nuestro chifa ya está en internet con una imagen renovada.',f:'Proyecto real · cliente'},
+ {n:'Caoba',img:'caoba.png',vid:'caoba',c:'Branding · Web y tienda en línea',t:'Chocolatería de origen peruano, con colección interactiva y pedidos en línea.',q:'Queríamos que el chocolate peruano se viera premium.',f:'Proyecto real'},
+ {n:'DEPAR',img:'depar.png',vid:'depar',c:'Web inmobiliaria · Scroll cinematográfico',t:'Condominio en Lima: la casa se construye mientras bajas, con cotizador de cuotas y agenda de visitas.',q:'Antes mostrábamos las casas por fotos en WhatsApp.',f:'Del plano a tu puerta'},
+ {n:'Iglui',img:'iglui.png',vid:'iglui',c:'Web de turismo · Experiencia inmersiva',t:'Reservas para refugios de hielo, con un iglú que se arma con el scroll y modo día y noche.',q:'Queríamos que la gente sintiera la experiencia antes de reservar.',f:'Duerme bajo el cielo'},
+ {n:'Hambur',img:'hambur.png',vid:'hambur',c:'Branding · Web y pedidos en línea',t:'Smash burgers en Lima: la hamburguesa se arma al bajar, con carta y carrito de pedidos.',q:'Hecha para ganar.',f:'Pide para recoger o delivery'},
  {n:'Ramo',img:'ramo.jpg',c:'Web · Florería de barrio',t:'Florería en San Juan: ramos atados a mano, flores para bodas y coronas, con pedidos por WhatsApp.',q:'Ramos atados a mano, delivery hoy.',f:'San Juan · Lima'}];
 const pjBg=document.getElementById('pjBg'), pjImg=document.getElementById('pjImg'), pjScreen=document.getElementById('pjScreen');
 PJ.forEach((v,k)=>{pjBg.insertAdjacentHTML('beforeend',`<div class="${k?'':'on'}" style="background-image:url(assets/proyectos/${v.img})"></div>`);
   document.getElementById('pjTape').querySelectorAll('span').forEach(s=>s.textContent+=v.n+' ✦ ');
   const im=new Image();im.src='assets/proyectos/'+v.img;});
 let pjCur=-1;
+const pjVid=document.getElementById('pjVid');
+function pjSetVid(v){if(v.vid){pjVid.src='assets/video/'+v.vid+'-completo.mp4';pjVid.classList.add('on');const pr=pjVid.play();if(pr)pr.catch(()=>{});}else{pjVid.pause();pjVid.removeAttribute('src');pjVid.load();pjVid.classList.remove('on');}}
 function pjText(v,k){
   document.getElementById('pjCat').textContent='0'+(k+1)+' · '+v.c;
   document.getElementById('pjName').textContent=v.n;
@@ -893,16 +933,17 @@ function pjText(v,k){
   document.getElementById('pjF').textContent=v.f;
   document.getElementById('pjGo').href='https://wa.me/51919013919?text='+encodeURIComponent('Hola JEDX, vi el proyecto '+v.n+' y quiero algo así.');
   document.getElementById('pjN').textContent='0'+(k+1)+' / 0'+PJ.length;
+  const vb=document.getElementById('pjView');vb.style.display=(v.vid||v.live)?'':'none';
 }
 function showPj(k){
   if(k===pjCur) return; const first=pjCur<0, v=PJ[k];
   [...pjBg.children].forEach((e,j)=>e.classList.toggle('on',j===k));
-  if(first){pjImg.src='assets/proyectos/'+v.img;pjText(v,k);pjCur=k;return;}
+  if(first){pjImg.src='assets/proyectos/'+v.img;pjSetVid(v);pjText(v,k);pjCur=k;return;}
   pjCur=k;
   // el televisor se apaga (línea), cambia la imagen y se vuelve a prender
   gsap.timeline()
    .to(pjScreen,{scaleY:.01,scaleX:.9,filter:'brightness(3)',duration:.22,ease:'power2.in'})
-   .to(pjScreen,{scaleX:0,duration:.12,ease:'power2.in',onComplete:()=>{pjImg.src='assets/proyectos/'+PJ[pjCur].img;}})
+   .to(pjScreen,{scaleX:0,duration:.12,ease:'power2.in',onComplete:()=>{pjImg.src='assets/proyectos/'+PJ[pjCur].img;pjSetVid(PJ[pjCur]);}})
    .to(pjScreen,{scaleX:1,duration:.14,ease:'power2.out'})
    .to(pjScreen,{scaleY:1,filter:'brightness(1)',duration:.4,ease:'power3.out'});
   gsap.timeline().to('#pjText > *',{y:-16,opacity:0,stagger:.04,duration:.25,ease:'power2.in',onComplete:()=>pjText(PJ[pjCur],pjCur)})
@@ -916,6 +957,24 @@ const pjST=ScrollTrigger.create({trigger:'#proyectos',start:'top top',end:'botto
 const pjTo=k=>{k=(k+PJ.length)%PJ.length;scrollTo({top:pjST.start+(pjST.end-pjST.start)*(k+.5)/PJ.length,behavior:'smooth'});};
 document.getElementById('pjPrev').onclick=()=>pjTo(pjCur-1);
 document.getElementById('pjNext').onclick=()=>pjTo(pjCur+1);
+/* vista completa del proyecto */
+(()=>{const pv=document.getElementById('pv'),fr=document.getElementById('pvFrame');let mode='pc',cur=null;
+const isMob=()=>innerWidth<=760;
+function render(){const v=cur;fr.innerHTML='';pv.classList.toggle('m',mode==='m');
+ document.querySelectorAll('.pv-dev button').forEach(b=>b.classList.toggle('on',b.dataset.d===mode));
+ const op=document.getElementById('pvOpen');op.hidden=!v.live;if(v.live)op.href=v.live;
+ if(v.live&&!(mode==='pc'&&isMob())){const w=mode==='m'?390:1440,box=document.createElement('div');box.className='pv-if';const f=document.createElement('iframe');f.src=v.live;f.title='Web de '+v.n;f.loading='lazy';box.appendChild(f);fr.appendChild(box);
+  const fit=()=>{const r=box.getBoundingClientRect(),k=r.width/w;f.style.width=w+'px';f.style.height=(r.height/k)+'px';f.style.transform='scale('+k+')';};requestAnimationFrame(fit);box._fit=fit;
+  document.getElementById('pvNote').textContent='Es la web real, en vivo: puedes bajar y tocar todo.';}
+ else{const vd=document.createElement('video');vd.src='assets/video/'+v.vid+(mode==='m'?'-celular':'-completo')+'.mp4';vd.muted=true;vd.loop=true;vd.playsInline=true;vd.autoplay=true;vd.controls=true;fr.appendChild(vd);vd.play().catch(()=>{});
+  document.getElementById('pvNote').textContent='Recorrido grabado de la web completa.';}}
+window.addEventListener('resize',()=>{const b=fr.querySelector('.pv-if');if(b&&b._fit)b._fit();});
+function open(v){cur=v;mode=isMob()?'m':'pc';document.getElementById('pvName').textContent=v.n;document.getElementById('pvCat').textContent=v.c;pv.hidden=false;document.documentElement.style.overflow='hidden';render();}
+function close(){pv.hidden=true;fr.innerHTML='';document.documentElement.style.overflow='';}
+document.querySelectorAll('.pv-dev button').forEach(b=>b.onclick=()=>{mode=b.dataset.d;render();});
+document.getElementById('pvX').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape'&&!pv.hidden)close();});
+document.getElementById('pjView').onclick=()=>open(PJ[Math.max(0,pjCur)]);})();
+
 
 // Selector de objeto
 const variants={A:{src:'assets/hero/A2-bronce-final.png',alt:'Busto griego de bronce con lentes setenteros',h:'112vh',m:'64vh'},
@@ -1015,6 +1074,7 @@ bs.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;bs.forEach(x=>{x.classList.tog
    OJO: textos, nombres y fotos son DE EJEMPLO (fotos de Pinterest). Reemplazar por testimonios reales antes de publicar. */
 (()=>{
 const TS=[
+ {s:'Webs',img:'vaquero',b:'El Último Vaquero',p:'Chifa · Lima',r:'5.0',q:'Nos guiaron paso a paso en el logo y en toda la web.',f:'Excelente experiencia trabajando con JEDX. Nos guiaron paso a paso tanto en la creación de nuestro logo como en la estructura de toda la web, entendiendo rápido lo que necesitaba nuestro restaurante. Destaco mucho su preparación, paciencia y buena atención. Hoy nuestro chifa ya está en internet con una imagen renovada y lista para recibir clientes.'},
  {s:'Webs',img:'florista',b:'Flor de Lis',p:'Lucía M. · Miraflores',r:'5.0',q:'Ahora nos piden ramos directo por WhatsApp desde la web.',f:'Ahora nos piden ramos directo por WhatsApp desde la web. En el primer mes duplicamos los pedidos y ya no perdemos tiempo mandando fotos una por una.'},
  {s:'Branding',img:'cafe',b:'Café Lúcuma',p:'Andrea P. · Barranco',r:'5.0',q:'Nos dieron una marca con personalidad propia.',f:'Nos dieron una marca con personalidad propia. Los clientes reconocen nuestros vasos en la calle y las fotos del local se ven mucho mejor en redes.'},
  {s:'Logos',img:'panaderia',b:'Pan de Casa',p:'Rosa T. · Arequipa',r:'4.9',q:'Mi logo por fin se ve profesional en todo.',f:'Mi logo antes lo había hecho a la rápida. Ahora se ve profesional en las bolsas, los stickers y las redes. Me entregaron todos los archivos listos para imprimir.'},
